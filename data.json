@@ -1,0 +1,38 @@
+{
+  "artigos": [
+    {
+      "id": "01",
+      "slug": "reforma-contrato-intermitente",
+      "tipo": "artigo",
+      "titulo": "A nova reforma e seus reflexos no contrato intermitente",
+      "titulo_en": "The new reform and its effects on intermittent contracts",
+      "area": "Direito Trabalhista",
+      "area_en": "Labor Law",
+      "data": "2026-05-11",
+      "data_formatada": "11 de maio de 2026",
+      "leitura": "4 min",
+      "resumo": "Análise dos impactos da mais recente reforma trabalhista sobre os contratos intermitentes, com foco nas novas obrigações para empregadores e nos direitos dos trabalhadores.",
+      "resumo_en": "Analysis of the latest labor reform impacts on intermittent contracts, focusing on new employer obligations and worker rights.",
+      "arquivo": "reforma-contrato-intermitente.html",
+      "destaque": true
+    }
+  ],
+  "manuais": [
+    {
+      "id": "01",
+      "slug": "guia-direitos-trabalhistas",
+      "tipo": "manual",
+      "titulo": "Guia Prático de Direitos Trabalhistas",
+      "titulo_en": "Practical Guide to Labor Rights",
+      "area": "Direito Trabalhista",
+      "area_en": "Labor Law",
+      "data": "2026-05-01",
+      "data_formatada": "01 de maio de 2026",
+      "leitura": "12 min",
+      "resumo": "Manual objetivo com os principais direitos e deveres na relação de emprego — FGTS, férias, 13º salário, rescisão e muito mais.",
+      "resumo_en": "Objective manual covering the main rights and duties in employment relationships — FGTS, vacation, 13th salary, termination and more.",
+      "arquivo": "guia-direitos-trabalhistas.html",
+      "destaque": false
+    }
+  ]
+}

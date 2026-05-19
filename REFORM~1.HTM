@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A nova reforma e seus reflexos no contrato intermitente · Paes Barretto</title>
+  <meta name="description" content="Análise dos impactos da reforma trabalhista sobre os contratos intermitentes. Por Antonio Jorge Paes Barretto, OAB/PE 35.286-D." />
+  <link rel="canonical" href="https://paesbarretto.com.br/artigos/reforma-contrato-intermitente.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --olive:      #4B6122;
+      --olive-deep: #2F3D14;
+      --ink:        #1B1A14;
+      --stone:      #534F42;
+      --stone-light:#8C8674;
+      --bone:       #E8E1CD;
+      --cream:      #F2EDE0;
+      --paper:      #FAF6EB;
+      --ff-display: 'Cormorant Garamond', Georgia, serif;
+      --ff-body:    'Inter', system-ui, sans-serif;
+      --ff-mono:    'Roboto Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font-family: var(--ff-body); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: var(--olive); }
+    a:hover { color: var(--olive-deep); }
+
+    /* ── NAV STRIP ── */
+    .nav-strip {
+      background: var(--paper);
+      border-bottom: 1px solid var(--bone);
+      padding: 1rem clamp(1.5rem, 5vw, 4rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-back {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--stone);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-back:hover { color: var(--olive); }
+    .nav-logo-text {
+      font-family: var(--ff-body);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--olive-deep);
+      text-decoration: none;
+    }
+
+    /* ── ARTIGO LAYOUT ── */
+    .artigo-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 5rem clamp(1.5rem, 5vw, 2rem) 8rem;
+    }
+
+    /* ── HEADER ── */
+    .artigo-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .artigo-area {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--olive);
+      font-weight: 500;
+    }
+    .artigo-data {
+      font-family: var(--ff-mono);
+      font-size: 10px;
+      color: var(--stone-light);
+    }
+    .artigo-leitura {
+      font-family: var(--ff-mono);
+      font-size: 10px;
+      color: var(--stone-light);
+    }
+    .artigo-title {
+      font-family: var(--ff-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+    .artigo-title em { font-style: italic; color: var(--olive); }
+    .artigo-resumo {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--stone);
+      border-left: 2px solid var(--olive);
+      padding-left: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .artigo-rule { width: 3rem; height: 1.5px; background: var(--olive); margin-bottom: 3rem; }
+
+    /* ── CORPO ── */
+    .artigo-corpo { font-size: 15px; line-height: 1.8; color: var(--ink); }
+    .artigo-corpo h2 {
+      font-family: var(--ff-display);
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin: 3rem 0 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--bone);
+    }
+    .artigo-corpo h3 {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--olive);
+      margin: 2.5rem 0 0.75rem;
+    }
+    .artigo-corpo p { margin-bottom: 1.5rem; }
+    .artigo-corpo strong { font-weight: 600; color: var(--ink); }
+    .artigo-corpo em { font-style: italic; }
+    .artigo-corpo blockquote {
+      border-left: 2px solid var(--olive);
+      padding-left: 1.5rem;
+      margin: 2rem 0;
+      color: var(--stone);
+      font-style: italic;
+    }
+    .artigo-corpo ul, .artigo-corpo ol {
+      padding-left: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .artigo-corpo li { margin-bottom: 0.5rem; }
+    .nota-legal {
+      background: var(--cream);
+      border: 1px solid var(--bone);
+      padding: 1.25rem 1.5rem;
+      margin-top: 4rem;
+      font-size: 12px;
+      color: var(--stone-light);
+      line-height: 1.6;
+    }
+    .nota-legal strong { color: var(--stone); }
+
+    /* ── ASSINATURA ── */
+    .artigo-assinatura {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--bone);
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .assinatura-nome {
+      font-family: var(--ff-display);
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+    .assinatura-nome em { font-style: italic; color: var(--olive); }
+    .assinatura-cargo {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--stone-light);
+      margin-top: 0.25rem;
+    }
+    .assinatura-oab {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      color: var(--olive);
+      margin-top: 0.25rem;
+    }
+
+    /* ── FOOTER ── */
+    .artigo-footer {
+      background: var(--cream);
+      border-top: 1px solid var(--bone);
+      padding: 2rem clamp(1.5rem, 5vw, 4rem);
+      text-align: center;
+    }
+    .artigo-footer a {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--stone);
+      text-decoration: none;
+    }
+    .artigo-footer a:hover { color: var(--olive); }
+  </style>
+</head>
+<body>
+
+<nav class="nav-strip">
+  <a href="../artigos/" class="nav-back">← Artigos &amp; Manuais</a>
+  <a href="../" class="nav-logo-text">Paes Barretto</a>
+</nav>
+
+<main class="artigo-wrap">
+
+  <header>
+    <div class="artigo-meta">
+      <span class="artigo-area">Direito Trabalhista</span>
+      <span class="artigo-data">11 de maio de 2026</span>
+      <span class="artigo-leitura">Leitura · 4 min</span>
+    </div>
+
+    <h1 class="artigo-title">
+      A nova reforma e seus reflexos<br>
+      no contrato <em>intermitente.</em>
+    </h1>
+
+    <p class="artigo-resumo">
+      Análise dos impactos da mais recente reforma trabalhista sobre os contratos
+      intermitentes, com foco nas novas obrigações para empregadores e nos
+      direitos garantidos aos trabalhadores convocados.
+    </p>
+
+    <div class="artigo-rule"></div>
+  </header>
+
+  <article class="artigo-corpo">
+
+    <h2>Contexto e Relevância</h2>
+
+    <p>
+      O contrato de trabalho intermitente, introduzido pela Lei n.º 13.467/2017 como
+      parte da chamada Reforma Trabalhista, consolidou-se como modalidade contratual
+      frequente em setores de serviços, comércio e eventos. A ausência de jornada
+      fixa e a convocação pontual do trabalhador geraram, desde o início, dúvidas
+      interpretativas que a recente modificação legislativa buscou endereçar.
+    </p>
+
+    <p>
+      Neste artigo, examinamos os principais pontos de alteração e seus reflexos
+      práticos para empregadores e empregados, com fundamento nos dispositivos
+      consolidados e na jurisprudência recente dos Tribunais Regionais do Trabalho.
+    </p>
+
+    <h2>O que muda na convocação</h2>
+
+    <h3>Prazo mínimo e forma</h3>
+
+    <p>
+      O prazo mínimo para a convocação, anteriormente fixado em três dias corridos,
+      foi objeto de debate quanto à sua suficiência. A nova redação reforça a
+      exigência de convocação por escrito ou via meio eletrônico com confirmação de
+      recebimento, conferindo maior segurança probatória a ambas as partes.
+    </p>
+
+    <blockquote>
+      A convocação deve ser documentada, independentemente do canal utilizado.
+      A ausência de comprovante equivale, para fins de litígio, à ausência da
+      própria convocação.
+    </blockquote>
+
+    <h3>Resposta do empregado e consequências</h3>
+
+    <p>
+      A lei mantém o prazo de um dia útil para resposta, após o qual o silêncio
+      é interpretado como recusa — sem penalidade para o trabalhador. A discussão
+      quanto à habitualidade da recusa como justa causa para dispensa foi pacificada:
+      recusas sucessivas não geram por si só qualquer restrição ao vínculo.
+    </p>
+
+    <h2>Remuneração e encargos</h2>
+
+    <p>
+      As alterações mais impactantes para o empregador concentram-se no momento
+      e na forma de quitação. A remuneração deve ser paga imediatamente ao término
+      de cada período trabalhado, incluindo férias proporcionais, décimo terceiro
+      proporcional, repouso semanal remunerado e adicionais devidos.
+    </p>
+
+    <p>
+      O FGTS incide sobre cada pagamento, com recolhimento no prazo legal. A ausência
+      de recolhimento durante períodos de inatividade não exime o empregador das
+      obrigações relativas aos períodos efetivamente trabalhados.
+    </p>
+
+    <h2>Orientações práticas</h2>
+
+    <ul>
+      <li>Formalize todas as convocações por e-mail ou aplicativo com leitura confirmada;</li>
+      <li>Mantenha registros individuais de cada período trabalhado e respectiva remuneração;</li>
+      <li>Verifique periodicamente se a modalidade intermitente é a mais adequada para a função;</li>
+      <li>Consulte o advogado antes de encerrar o contrato, especialmente em casos de inatividade prolongada.</li>
+    </ul>
+
+    <p>
+      A modalidade intermitente permanece legítima e útil quando aplicada corretamente.
+      Sua gestão inadequada, porém, é fonte frequente de passivo trabalhista expressivo.
+    </p>
+
+    <div class="nota-legal">
+      <strong>Nota legal:</strong> Este artigo tem caráter exclusivamente informativo
+      e não constitui aconselhamento jurídico. Para análise específica do seu caso,
+      consulte um advogado. As informações refletem a legislação e jurisprudência
+      vigentes em maio de 2026.
+    </div>
+
+  </article>
+
+  <div class="artigo-assinatura">
+    <div>
+      <p class="assinatura-nome">Antonio Jorge <em>Paes Barretto</em></p>
+      <p class="assinatura-cargo">Advogado · Sócio Titular</p>
+      <p class="assinatura-oab">OAB/PE 35.286-D</p>
+    </div>
+  </div>
+
+</main>
+
+<footer class="artigo-footer">
+  <a href="../artigos/">← Voltar para Artigos &amp; Manuais</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="../">paesbarretto.com.br</a>
+</footer>
+
+</body>
+</html>
