@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paes Barretto · Advocacia e Consultoria</title>
+  <meta name="description" content="Advocacia e Consultoria em Igarassu/PE. Direito Trabalhista, Administrativo, Cultural, Civil e de Família. OAB/PE 35.286-D." />
+  <link rel="canonical" href="https://paesbarretto.com.br/" />
+  <meta property="og:title" content="Paes Barretto · Advocacia e Consultoria" />
+  <meta property="og:description" content="O direito como ofício. Advocacia e Consultoria em Igarassu/PE." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://paesbarretto.com.br/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --olive:       #4B6122;
+      --olive-deep:  #2F3D14;
+      --olive-light: #6B8438;
+      --olive-200:   #C8D4A4;
+      --ink:         #1B1A14;
+      --graphite:    #2A2820;
+      --stone:       #534F42;
+      --stone-light: #8C8674;
+      --sand:        #BFB9A6;
+      --bone:        #E8E1CD;
+      --cream:       #F2EDE0;
+      --paper:       #FAF6EB;
+      --ff-display:  'Cormorant Garamond', Georgia, serif;
+      --ff-body:     'Inter', system-ui, sans-serif;
+      --ff-mono:     'Roboto Mono', monospace;
+      --track-wide:  0.18em;
+      --track-mid:   0.12em;
+      --max-w:       1200px;
+      --gap:         clamp(2rem, 5vw, 5rem);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font-family: var(--ff-body); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── HELPERS ── */
+    .container { width: 100%; max-width: var(--max-w); margin-inline: auto; padding-inline: clamp(1.5rem, 5vw, 4rem); }
+    .label { font-family: var(--ff-body); font-size: 11px; font-weight: 500; letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--olive); }
+    .rule { display: block; width: 2.5rem; height: 1.5px; background: var(--olive); margin-block: 1.25rem; }
+
+    /* ── LANG TOGGLE ── */
+    #lang-toggle { background: none; border: 1px solid var(--bone); color: var(--stone); font-family: var(--ff-mono); font-size: 10px; letter-spacing: var(--track-wide); padding: 0.35rem 0.75rem; cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+    #lang-toggle:hover { border-color: var(--olive); color: var(--olive); }
+
+    /* ── NAV ── */
+    #nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(250,246,235,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--bone); transition: box-shadow 0.3s; }
+    #nav.scrolled { box-shadow: 0 2px 24px rgba(27,26,20,0.06); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+
+    /* Lockup A (horizontal): monograma | linha | PAES BARRETTO */
+    .nav-logo { display: flex; align-items: center; gap: 0; }
+    .nav-mono { width: 36px; height: 36px; flex-shrink: 0; }
+    .nav-divider { width: 1px; height: 28px; background: var(--bone); margin: 0 0.85rem; flex-shrink: 0; }
+    .nav-wordmark { display: flex; flex-direction: column; line-height: 1; }
+    .nav-wordmark strong { font-family: var(--ff-body); font-weight: 700; font-size: 13px; letter-spacing: var(--track-mid); text-transform: uppercase; color: var(--olive-deep); }
+    .nav-wordmark span { font-size: 9px; letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--stone-light); margin-top: 3px; }
+
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 11px; letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--stone); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--olive); }
+    .nav-right { display: flex; align-items: center; gap: 1.25rem; }
+
+    #nav-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 0.25rem; }
+    #nav-toggle span { display: block; width: 22px; height: 1.5px; background: var(--ink); }
+    #nav-mobile { display: none; flex-direction: column; background: var(--paper); border-top: 1px solid var(--bone); padding: 1.5rem clamp(1.5rem,5vw,4rem); gap: 1.25rem; }
+    #nav-mobile a { font-size: 12px; letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--stone); }
+    #nav-mobile.open { display: flex; }
+    @media (max-width: 768px) { .nav-links { display: none; } #nav-toggle { display: flex; } }
+
+    /* ── HERO ── */
+    #hero { min-height: 100svh; display: flex; align-items: center; padding-top: 64px; background: var(--paper); position: relative; overflow: hidden; }
+    .hero-bg-mono { position: absolute; right: -3%; bottom: -5%; width: clamp(300px, 52vw, 640px); opacity: 0.055; pointer-events: none; user-select: none; }
+    .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; padding-block: var(--gap); }
+    .hero-subtitle { font-size: 11px; letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--olive); margin-bottom: 1.5rem; }
+    .hero-title { font-family: var(--ff-display); font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 400; line-height: 0.95; color: var(--ink); margin-bottom: 0.15em; }
+    .hero-title em { font-style: italic; color: var(--olive); }
+    .hero-body { font-size: 14px; line-height: 1.65; color: var(--stone); max-width: 38ch; margin-bottom: 2.5rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { display: inline-block; background: var(--olive); color: var(--cream); font-family: var(--ff-body); font-size: 11px; font-weight: 500; letter-spacing: var(--track-wide); text-transform: uppercase; padding: 0.9rem 2rem; transition: background 0.2s; }
+    .btn-primary:hover { background: var(--olive-deep); }
+    .btn-ghost { display: inline-block; border: 1px solid var(--bone); color: var(--stone); font-family: var(--ff-body); font-size: 11px; font-weight: 500; letter-spacing: var(--track-wide); text-transform: uppercase; padding: 0.9rem 2rem; transition: border-color 0.2s, color 0.2s; }
+    .btn-ghost:hover { border-color: var(--olive); color: var(--olive); }
+    .hero-data { display: flex; flex-direction: column; gap: 2rem; border-left: 1px solid var(--bone); padding-left: 3rem; }
+    .hero-data-label { font-size: 9px; letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--stone-light); margin-bottom: 0.4rem; }
+    .hero-data-value { font-family: var(--ff-display); font-size: 1.4rem; font-weight: 400; color: var(--ink); line-height: 1.1; }
+    .hero-data-value em { font-style: italic; color: var(--olive); }
+    .hero-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem; }
+    .pillar { border-top: 1px solid var(--bone); padding-top: 1rem; }
+    .pillar-num { font-family: var(--ff-mono); font-size: 9px; color: var(--olive); letter-spacing: var(--track-wide); margin-bottom: 0.5rem; }
+    .pillar-title { font-family: var(--ff-display); font-size: 1.15rem; font-weight: 400; color: var(--ink); margin-bottom: 0.4rem; }
+    .pillar-body { font-size: 11.5px; color: var(--stone-light); line-height: 1.5; }
+    @media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; } .hero-data { border-left: none; border-top: 1px solid var(--bone); padding-left: 0; padding-top: 2rem; } }
+
+    /* ── SECTION BASE ── */
+    section { padding-block: clamp(5rem, 10vw, 9rem); }
+    .section-header { margin-bottom: clamp(3rem, 6vw, 5rem); }
+    .section-title { font-family: var(--ff-display); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 400; line-height: 1.05; color: var(--ink); }
+    .section-title em { font-style: italic; color: var(--olive); }
+
+    /* ── AREAS ── */
+    #areas { background: var(--cream); }
+    .areas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1px; background: var(--bone); }
+    .area-card { background: var(--cream); padding: 2.5rem 2rem; transition: background 0.25s; }
+    .area-card:hover { background: var(--paper); }
+    .area-num { font-family: var(--ff-mono); font-size: 9px; color: var(--olive); letter-spacing: var(--track-wide); margin-bottom: 1.25rem; }
+    .area-title { font-family: var(--ff-display); font-size: 1.6rem; font-weight: 400; line-height: 1.1; color: var(--ink); margin-bottom: 0.25rem; }
+    .area-title em { font-style: italic; color: var(--olive); }
+    .area-rule { width: 2rem; height: 1px; background: var(--olive); margin-block: 1rem; }
+    .area-body { font-size: 13px; line-height: 1.6; color: var(--stone); }
+
+    /* ── SOBRE ── */
+    #sobre { background: var(--paper); }
+    .sobre-inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem,8vw,7rem); align-items: start; }
+    .sobre-quote { font-family: var(--ff-display); font-size: clamp(1.5rem,3vw,2.4rem); font-weight: 300; line-height: 1.25; color: var(--ink); margin-bottom: 2rem; border-left: 2px solid var(--olive); padding-left: 1.5rem; }
+    .sobre-quote em { font-style: italic; color: var(--olive); }
+    .sobre-body { font-size: 14px; line-height: 1.7; color: var(--stone); margin-bottom: 1.5rem; }
+    .sobre-card { background: var(--olive); padding: 2.5rem; color: var(--cream); margin-bottom: 1.5rem; }
+    .sobre-name { font-family: var(--ff-display); font-size: 1.8rem; font-weight: 400; margin-bottom: 0.25rem; }
+    .sobre-name em { font-style: italic; color: var(--olive-200); }
+    .sobre-role { font-size: 10px; letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--olive-200); margin-bottom: 1.5rem; }
+    .sobre-detail { font-family: var(--ff-mono); font-size: 11px; color: var(--olive-200); line-height: 1.8; }
+    .sobre-detail strong { color: var(--cream); }
+    .sobre-competences { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1.5rem; }
+    .competence { font-size: 12px; color: var(--stone); display: flex; align-items: center; gap: 0.5rem; }
+    .competence::before { content: ''; display: block; width: 4px; height: 4px; background: var(--olive); flex-shrink: 0; }
+    @media (max-width: 900px) { .sobre-inner { grid-template-columns: 1fr; } }
+
+    /* ── QUOTE STRIP ── */
+    #quote-strip { background: var(--olive); padding-block: 5rem; position: relative; overflow: hidden; }
+    .quote-mark { position: absolute; top: -1rem; left: 3rem; font-family: var(--ff-display); font-size: 18rem; line-height: 1; color: rgba(255,255,255,0.04); pointer-events: none; }
+    .quote-text { font-family: var(--ff-display); font-size: clamp(1.8rem,4vw,3.2rem); font-weight: 400; line-height: 1.2; color: var(--cream); max-width: 28ch; margin-bottom: 1.5rem; }
+    .quote-text em { font-style: italic; color: var(--olive-200); }
+    .quote-source { font-size: 10px; letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--olive-200); }
+
+    /* ── ARTIGOS ── */
+    #artigos { background: var(--paper); }
+    .artigos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1px; background: var(--bone); margin-bottom: 3rem; min-height: 200px; }
+    .art-card { background: var(--paper); padding: 2.25rem 2rem; display: flex; flex-direction: column; transition: background 0.2s; text-decoration: none; color: inherit; }
+    .art-card:hover { background: var(--cream); }
+    .art-card-tipo { font-family: var(--ff-mono); font-size: 9px; letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--olive); margin-bottom: 0.6rem; }
+    .art-card-area { font-size: 10px; letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--stone-light); margin-bottom: 0.9rem; }
+    .art-card-title { font-family: var(--ff-display); font-size: 1.4rem; font-weight: 400; line-height: 1.15; color: var(--ink); margin-bottom: 0.75rem; flex-grow: 1; }
+    .art-card-resumo { font-size: 12.5px; line-height: 1.6; color: var(--stone); margin-bottom: 1.25rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .art-card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--bone); padding-top: 0.9rem; margin-top: auto; }
+    .art-card-meta { font-family: var(--ff-mono); font-size: 9px; color: var(--stone-light); }
+    .art-card-link { font-size: 10px; letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--olive); }
+    .art-empty { background: var(--paper); padding: 4rem 2rem; color: var(--stone-light); font-size: 13px; text-align: center; width: 100%; }
+
+    /* ── CONTATO ── */
+    #contato { background: var(--cream); }
+    .contato-inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem,8vw,7rem); align-items: start; }
+    .contato-info { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
+    .info-row { display: flex; gap: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--bone); }
+    .info-key { font-family: var(--ff-mono); font-size: 9px; letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--stone-light); min-width: 6rem; padding-top: 0.1rem; }
+    .info-val { font-size: 14px; color: var(--ink); line-height: 1.5; }
+    .info-val a { transition: color 0.2s; }
+    .info-val a:hover { color: var(--olive); }
+    .form-title { font-family: var(--ff-display); font-size: 2rem; font-weight: 400; color: var(--ink); margin-bottom: 1.75rem; }
+    .form-title em { font-style: italic; color: var(--olive); }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label { display: block; font-size: 10px; letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--stone-light); margin-bottom: 0.5rem; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; background: var(--paper); border: 1px solid var(--bone); color: var(--ink); font-family: var(--ff-body); font-size: 14px; padding: 0.8rem 1rem; outline: none; transition: border-color 0.2s; -webkit-appearance: none; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--olive); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-submit { width: 100%; background: var(--olive); color: var(--cream); font-family: var(--ff-body); font-size: 11px; font-weight: 500; letter-spacing: var(--track-wide); text-transform: uppercase; border: none; padding: 1rem; cursor: pointer; transition: background 0.2s; margin-top: 0.5rem; }
+    .form-submit:hover { background: var(--olive-deep); }
+    .form-notice { font-size: 11px; color: var(--stone-light); margin-top: 1rem; line-height: 1.5; }
+    #form-success { display: none; background: var(--olive-200); border: 1px solid var(--olive); color: var(--olive-deep); padding: 1rem; font-size: 13px; margin-top: 1rem; }
+    @media (max-width: 900px) { .contato-inner { grid-template-columns: 1fr; } .form-row { grid-template-columns: 1fr; } }
+
+    /* ── FOOTER ── */
+    footer { background: var(--graphite); color: var(--stone-light); padding-block: 3.5rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 2rem; }
+    .footer-name { font-family: var(--ff-display); font-size: 1.5rem; font-weight: 400; color: var(--cream); margin-bottom: 0.25rem; }
+    .footer-name em { font-style: italic; color: var(--olive-200); }
+    .footer-sub { font-size: 10px; letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--stone-light); }
+    .footer-right { text-align: right; }
+    .footer-copy { font-family: var(--ff-mono); font-size: 10px; color: var(--stone-light); margin-bottom: 0.5rem; }
+    .footer-oab { font-family: var(--ff-mono); font-size: 10px; color: var(--olive-200); }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── WHATSAPP FAB ── */
+    .fab-wa { position: fixed; bottom: 2rem; right: 2rem; z-index: 90; width: 52px; height: 52px; border-radius: 50%; background: var(--olive); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(75,97,34,0.35); transition: background 0.2s, transform 0.2s; }
+    .fab-wa:hover { background: var(--olive-deep); transform: scale(1.06); }
+    .fab-wa svg { width: 26px; height: 26px; fill: var(--cream); }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════ NAV -->
+<nav id="nav" role="navigation" aria-label="Menu principal">
+  <div class="container">
+    <div class="nav-inner">
+
+      <!-- Lockup A: monograma | divider | wordmark -->
+      <a href="#hero" class="nav-logo" aria-label="Paes Barretto — Início">
+        <!-- MONOGRAMA PB (vetor original) -->
+        <svg class="nav-mono" version="1.0" viewBox="0 0 490 584" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <g transform="translate(0,584) scale(0.1,-0.1)" fill="#4B6122" stroke="none">
+            <path d="M1177 5820 c-81 -4 -150 -9 -152 -12 -2 -2 -7 -168 -11 -369 l-7 -366 233 -7 c128 -4 235 -4 239 -1 3 4 8 80 9 170 l4 163 236 7 c298 10 619 1 742 -19 296 -50 506 -181 655 -409 143 -221 204 -464 192 -766 -18 -451 -231 -826 -551 -971 -83 -38 -239 -75 -376 -91 -103 -11 -878 -15 -889 -4 -3 3 -7 305 -9 670 l-5 665 -232 0 -232 0 -6 -1157 c-4 -636 -7 -1642 -7 -2235 l0 -1078 235 0 235 0 0 428 c0 235 3 849 7 1364 l6 937 396 -6 c519 -8 690 7 926 78 199 61 412 183 559 320 282 263 436 671 436 1154 0 597 -241 1090 -656 1342 -187 114 -367 153 -844 183 -210 14 -950 20 -1133 10z"/>
+            <path d="M10 2854 l0 -2127 67 6 c38 4 245 7 461 7 l392 0 0 200 0 200 -32 1 c-18 1 -118 4 -223 8 l-190 6 -3 740 c-2 407 0 768 3 803 l7 62 213 0 213 0 6 31 c3 17 6 102 6 189 0 135 -2 159 -16 164 -9 3 -108 6 -220 6 l-204 0 0 710 0 710 1360 0 1361 0 -6 38 c-32 185 -95 311 -179 351 -42 21 -51 21 -1529 21 l-1487 0 0 -2126z"/>
+            <path d="M3802 4908 c4 -29 25 -137 45 -240 l36 -187 55 -27 c238 -116 345 -517 241 -902 -26 -97 -61 -164 -117 -224 -85 -91 -158 -120 -370 -149 -79 -10 -158 -26 -175 -34 -18 -8 -70 -49 -117 -91 -97 -87 -170 -137 -326 -224 -60 -33 -100 -60 -89 -60 95 0 575 -22 670 -30 410 -37 574 -134 661 -392 59 -172 70 -476 25 -685 -52 -245 -189 -393 -423 -452 -134 -35 -279 -40 -1163 -46 -478 -3 -941 -8 -1027 -11 l-158 -6 0 -208 0 -207 913 -5 c1161 -6 1357 2 1610 66 222 57 368 135 502 270 129 130 193 246 239 433 43 172 51 246 50 478 0 197 -3 233 -26 340 -47 219 -112 352 -226 456 -81 76 -143 109 -292 160 -69 23 -129 45 -134 50 -4 4 52 38 125 75 172 87 250 160 308 285 69 151 101 320 101 539 0 218 -36 398 -110 557 -49 104 -88 161 -169 247 -137 143 -293 220 -525 261 -49 8 -101 15 -116 15 l-27 0 9 -52z"/>
+          </g>
+        </svg>
+
+        <div class="nav-divider" aria-hidden="true"></div>
+
+        <div class="nav-wordmark">
+          <strong>Paes Barretto</strong>
+          <span data-pt="Advocacia e Consultoria" data-en="Law &amp; Consulting">Advocacia e Consultoria</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#areas"   data-pt="Áreas"    data-en="Practice Areas">Áreas</a></li>
+        <li><a href="#sobre"   data-pt="O Escritório" data-en="About">O Escritório</a></li>
+        <li><a href="#artigos" data-pt="Artigos"  data-en="Articles">Artigos</a></li>
+        <li><a href="#contato" data-pt="Contato"  data-en="Contact">Contato</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button id="lang-toggle" aria-label="Mudar idioma">EN</button>
+        <button id="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="nav-mobile" role="menu">
+    <a href="#areas"   data-pt="Áreas de Atuação" data-en="Practice Areas">Áreas de Atuação</a>
+    <a href="#sobre"   data-pt="O Escritório"     data-en="About">O Escritório</a>
+    <a href="#artigos" data-pt="Artigos &amp; Manuais" data-en="Articles &amp; Guides">Artigos &amp; Manuais</a>
+    <a href="#contato" data-pt="Contato"          data-en="Contact">Contato</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════ HERO -->
+<section id="hero" aria-labelledby="hero-heading">
+
+  <!-- Monograma de fundo (vetor original) -->
+  <svg class="hero-bg-mono" version="1.0" viewBox="0 0 490 584"
+       xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <g transform="translate(0,584) scale(0.1,-0.1)" fill="#4B6122" stroke="none">
+      <path d="M1177 5820 c-81 -4 -150 -9 -152 -12 -2 -2 -7 -168 -11 -369 l-7 -366 233 -7 c128 -4 235 -4 239 -1 3 4 8 80 9 170 l4 163 236 7 c298 10 619 1 742 -19 296 -50 506 -181 655 -409 143 -221 204 -464 192 -766 -18 -451 -231 -826 -551 -971 -83 -38 -239 -75 -376 -91 -103 -11 -878 -15 -889 -4 -3 3 -7 305 -9 670 l-5 665 -232 0 -232 0 -6 -1157 c-4 -636 -7 -1642 -7 -2235 l0 -1078 235 0 235 0 0 428 c0 235 3 849 7 1364 l6 937 396 -6 c519 -8 690 7 926 78 199 61 412 183 559 320 282 263 436 671 436 1154 0 597 -241 1090 -656 1342 -187 114 -367 153 -844 183 -210 14 -950 20 -1133 10z"/>
+      <path d="M10 2854 l0 -2127 67 6 c38 4 245 7 461 7 l392 0 0 200 0 200 -32 1 c-18 1 -118 4 -223 8 l-190 6 -3 740 c-2 407 0 768 3 803 l7 62 213 0 213 0 6 31 c3 17 6 102 6 189 0 135 -2 159 -16 164 -9 3 -108 6 -220 6 l-204 0 0 710 0 710 1360 0 1361 0 -6 38 c-32 185 -95 311 -179 351 -42 21 -51 21 -1529 21 l-1487 0 0 -2126z"/>
+      <path d="M3802 4908 c4 -29 25 -137 45 -240 l36 -187 55 -27 c238 -116 345 -517 241 -902 -26 -97 -61 -164 -117 -224 -85 -91 -158 -120 -370 -149 -79 -10 -158 -26 -175 -34 -18 -8 -70 -49 -117 -91 -97 -87 -170 -137 -326 -224 -60 -33 -100 -60 -89 -60 95 0 575 -22 670 -30 410 -37 574 -134 661 -392 59 -172 70 -476 25 -685 -52 -245 -189 -393 -423 -452 -134 -35 -279 -40 -1163 -46 -478 -3 -941 -8 -1027 -11 l-158 -6 0 -208 0 -207 913 -5 c1161 -6 1357 2 1610 66 222 57 368 135 502 270 129 130 193 246 239 433 43 172 51 246 50 478 0 197 -3 233 -26 340 -47 219 -112 352 -226 456 -81 76 -143 109 -292 160 -69 23 -129 45 -134 50 -4 4 52 38 125 75 172 87 250 160 308 285 69 151 101 320 101 539 0 218 -36 398 -110 557 -49 104 -88 161 -169 247 -137 143 -293 220 -525 261 -49 8 -101 15 -116 15 l-27 0 9 -52z"/>
+    </g>
+  </svg>
+
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <p class="hero-subtitle label" data-pt="Advocacia &amp; Consultoria · Igarassu / PE" data-en="Law &amp; Consulting · Igarassu / PE">Advocacia &amp; Consultoria · Igarassu / PE</p>
+        <h1 class="hero-title" id="hero-heading">
+          <span data-pt="O direito" data-en="The law">O direito</span><br>
+          <em><span data-pt="como ofício." data-en="as a calling.">como ofício.</span></em>
+        </h1>
+        <span class="rule"></span>
+        <p class="hero-body" data-pt="Uma advocacia conduzida com rigor sereno — e uma identidade que reflete o mesmo cuidado. Tradição, precisão e discrição a serviço dos seus direitos." data-en="A law practice carried out with serene rigor — and an identity that reflects the same care. Tradition, precision and discretion in service of your rights.">
+          Uma advocacia conduzida com rigor sereno — e uma identidade que reflete o mesmo cuidado. Tradição, precisão e discrição a serviço dos seus direitos.
+        </p>
+        <div class="hero-actions">
+          <a href="#contato" class="btn-primary" data-pt="Agendar Consulta" data-en="Schedule a Consultation">Agendar Consulta</a>
+          <a href="#areas"   class="btn-ghost"   data-pt="Áreas de Atuação" data-en="Practice Areas">Áreas de Atuação</a>
+        </div>
+      </div>
+
+      <div class="hero-data reveal">
+        <div>
+          <p class="hero-data-label" data-pt="Sócio Titular" data-en="Managing Partner">Sócio Titular</p>
+          <p class="hero-data-value">Antonio Jorge <em>Paes Barretto</em></p>
+        </div>
+        <div>
+          <p class="hero-data-label" data-pt="Inscrição" data-en="Bar Registration">Inscrição</p>
+          <p class="hero-data-value" style="font-family:var(--ff-mono);font-size:1rem;">OAB/PE 35.286-D</p>
+        </div>
+        <div class="hero-pillars">
+          <div class="pillar">
+            <p class="pillar-num">§ 01</p>
+            <p class="pillar-title" data-pt="Tradição"  data-en="Tradition">Tradição</p>
+            <p class="pillar-body"  data-pt="Tipografia serifada e a sobriedade dos códigos jurídicos clássicos." data-en="Serif typography and the sobriety of classical legal codes.">Tipografia serifada e a sobriedade dos códigos jurídicos clássicos.</p>
+          </div>
+          <div class="pillar">
+            <p class="pillar-num">§ 02</p>
+            <p class="pillar-title" data-pt="Precisão"  data-en="Precision">Precisão</p>
+            <p class="pillar-body"  data-pt="Clareza acima do ornamento, rigor em cada argumento." data-en="Clarity above ornament, rigor in every argument.">Clareza acima do ornamento, rigor em cada argumento.</p>
+          </div>
+          <div class="pillar">
+            <p class="pillar-num">§ 03</p>
+            <p class="pillar-title" data-pt="Discrição"  data-en="Discretion">Discrição</p>
+            <p class="pillar-body"  data-pt="Paleta terrosa de baixa saturação. Verde-oliva como assinatura." data-en="Low-saturation earthy palette. Olive green as a signature.">Paleta terrosa de baixa saturação. Verde-oliva como assinatura.</p>
+          </div>
+          <div class="pillar">
+            <p class="pillar-num">§ 04</p>
+            <p class="pillar-title" data-pt="Permanência" data-en="Permanence">Permanência</p>
+            <p class="pillar-body"  data-pt="Uma marca pensada para envelhecer bem ao longo de décadas." data-en="A brand built to age well across decades of practice.">Uma marca pensada para envelhecer bem ao longo de décadas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ AREAS -->
+<section id="areas" aria-labelledby="areas-heading">
+  <div class="container">
+    <header class="section-header reveal">
+      <p class="label" data-pt="§ 02 · Áreas de Atuação" data-en="§ 02 · Practice Areas">§ 02 · Áreas de Atuação</p>
+      <span class="rule"></span>
+      <h2 class="section-title" id="areas-heading">
+        <span data-pt="Áreas de" data-en="Practice">Áreas de</span> <em><span data-pt="Atuação" data-en="Areas">Atuação</span></em>
+      </h2>
+    </header>
+    <div class="areas-grid">
+      <div class="area-card reveal">
+        <p class="area-num">§ 01</p>
+        <h3 class="area-title"><span data-pt="Direito do" data-en="Labor">Direito do</span> <em><span data-pt="Trabalho" data-en="Law">Trabalho</span></em></h3>
+        <div class="area-rule"></div>
+        <p class="area-body" data-pt="Defesa de empregados e empregadores, ações coletivas, rescisões, acordos e consultoria preventiva em rotinas trabalhistas." data-en="Defense of employees and employers, collective actions, terminations, agreements and preventive consulting on labor routines.">Defesa de empregados e empregadores, ações coletivas, rescisões, acordos e consultoria preventiva em rotinas trabalhistas.</p>
+      </div>
+      <div class="area-card reveal">
+        <p class="area-num">§ 02</p>
+        <h3 class="area-title"><span data-pt="Direito" data-en="Administrative">Direito</span> <em><span data-pt="Administrativo" data-en="Law">Administrativo</span></em></h3>
+        <div class="area-rule"></div>
+        <p class="area-body" data-pt="Licitações, contratos públicos, improbidade administrativa e relações com órgãos da administração pública." data-en="Public procurement, government contracts, administrative misconduct and relations with public administration bodies.">Licitações, contratos públicos, improbidade administrativa e relações com órgãos da administração pública.</p>
+      </div>
+      <div class="area-card reveal">
+        <p class="area-num">§ 03</p>
+        <h3 class="area-title"><span data-pt="Direito" data-en="Cultural">Direito</span> <em><span data-pt="Cultural" data-en="Law">Cultural</span></em></h3>
+        <div class="area-rule"></div>
+        <p class="area-body" data-pt="Leis de incentivo à cultura, patrimônio imaterial, propriedade intelectual e assessoria a artistas e instituições culturais." data-en="Cultural incentive laws, intangible heritage, intellectual property and consulting for artists and cultural institutions.">Leis de incentivo à cultura, patrimônio imaterial, propriedade intelectual e assessoria a artistas e instituições culturais.</p>
+      </div>
+      <div class="area-card reveal">
+        <p class="area-num">§ 04</p>
+        <h3 class="area-title"><span data-pt="Direito" data-en="Civil">Direito</span> <em><span data-pt="Civil" data-en="Law">Civil</span></em></h3>
+        <div class="area-rule"></div>
+        <p class="area-body" data-pt="Contratos, responsabilidade civil, cobranças, sucessões e questões patrimoniais diversas." data-en="Contracts, civil liability, collections, successions and various property matters.">Contratos, responsabilidade civil, cobranças, sucessões e questões patrimoniais diversas.</p>
+      </div>
+      <div class="area-card reveal">
+        <p class="area-num">§ 05</p>
+        <h3 class="area-title"><span data-pt="Direito de" data-en="Family">Direito de</span> <em><span data-pt="Família" data-en="Law">Família</span></em></h3>
+        <div class="area-rule"></div>
+        <p class="area-body" data-pt="Divórcios, guarda, alimentos, inventários e partilhas — conduzidos com sensibilidade e técnica." data-en="Divorces, custody, alimony, probate and asset division — conducted with sensitivity and expertise.">Divórcios, guarda, alimentos, inventários e partilhas — conduzidos com sensibilidade e técnica.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ QUOTE -->
+<div id="quote-strip" aria-hidden="true">
+  <div class="container">
+    <div class="quote-mark">"</div>
+    <blockquote>
+      <p class="quote-text" data-pt='Justiça é a constante e perpétua vontade de dar a cada um <em>o seu direito.</em>' data-en='Justice is the constant and perpetual will to give to each person <em>their right.</em>'>
+        Justiça é a constante e perpétua vontade de dar a cada um <em>o seu direito.</em>
+      </p>
+      <footer class="quote-source" data-pt="Ulpiano · Digesto D. 1, 1, 10" data-en="Ulpian · Digest D. 1, 1, 10">Ulpiano · Digesto D. 1, 1, 10</footer>
+    </blockquote>
+  </div>
+</div>
+
+<!-- ══════════════════════════ SOBRE -->
+<section id="sobre" aria-labelledby="sobre-heading">
+  <div class="container">
+    <div class="sobre-inner">
+      <div class="sobre-left reveal">
+        <p class="label" data-pt="§ 03 · O Escritório" data-en="§ 03 · The Firm">§ 03 · O Escritório</p>
+        <span class="rule"></span>
+        <h2 class="section-title" id="sobre-heading" style="margin-bottom:2rem;">
+          <em><span data-pt="Tradição jurídica," data-en="Legal tradition,">Tradição jurídica,</span></em><br>
+          <span data-pt="condução serena." data-en="serene conduct.">condução serena.</span>
+        </h2>
+        <blockquote class="sobre-quote">
+          <span data-pt="Uma advocacia conduzida com <em>rigor sereno</em> — e uma identidade que reflete o mesmo cuidado." data-en="A law practice carried out with <em>serene rigor</em> — and an identity that reflects the same care.">
+            Uma advocacia conduzida com <em>rigor sereno</em> — e uma identidade que reflete o mesmo cuidado.
+          </span>
+        </blockquote>
+        <p class="sobre-body" data-pt="O escritório Paes Barretto nasceu do compromisso com a advocacia exercida de forma pessoal, técnica e responsável. Localizado em Igarassu, cidade histórica de Pernambuco, atua em áreas estratégicas do direito com atenção singular a cada causa." data-en="The Paes Barretto law office was born from a commitment to law practiced personally, technically and responsibly. Located in Igarassu, a historic city in Pernambuco, it operates in strategic areas of law with singular attention to each case.">O escritório Paes Barretto nasceu do compromisso com a advocacia exercida de forma pessoal, técnica e responsável. Localizado em Igarassu, cidade histórica de Pernambuco, atua em áreas estratégicas do direito com atenção singular a cada causa.</p>
+        <p class="sobre-body" data-pt="Cada cliente é atendido diretamente pelo advogado titular, garantindo continuidade, sigilo e a solidez de uma relação jurídica fundada na confiança mútua." data-en="Each client is served directly by the managing attorney, ensuring continuity, confidentiality and the solidity of a legal relationship founded on mutual trust.">Cada cliente é atendido diretamente pelo advogado titular, garantindo continuidade, sigilo e a solidez de uma relação jurídica fundada na confiança mútua.</p>
+      </div>
+
+      <div class="sobre-right reveal">
+        <div class="sobre-card">
+          <p class="sobre-name">Antonio Jorge <em>Paes Barretto</em></p>
+          <p class="sobre-role" data-pt="Advogado · Sócio Titular" data-en="Attorney · Managing Partner">Advogado · Sócio Titular</p>
+          <div class="sobre-detail">
+            <div><strong data-pt="Inscrição" data-en="Registration">Inscrição</strong>&nbsp; OAB/PE 35.286-D</div>
+            <div><strong data-pt="Telefone"  data-en="Phone">Telefone</strong>&nbsp; +55 (81) 99516-3938</div>
+            <div><strong data-pt="E-mail"    data-en="Email">E-mail</strong>&nbsp; juridico@paesbarretto.com.br</div>
+            <div><strong data-pt="Cidade"    data-en="City">Cidade</strong>&nbsp; Igarassu / PE</div>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <p class="label" style="margin-bottom:1rem;" data-pt="Competências" data-en="Competencies">Competências</p>
+          <div class="sobre-competences">
+            <div class="competence" data-pt="Direito Trabalhista"    data-en="Labor Law">Direito Trabalhista</div>
+            <div class="competence" data-pt="Direito Administrativo" data-en="Administrative Law">Direito Administrativo</div>
+            <div class="competence" data-pt="Direito Cultural"       data-en="Cultural Law">Direito Cultural</div>
+            <div class="competence" data-pt="Direito Civil"          data-en="Civil Law">Direito Civil</div>
+            <div class="competence" data-pt="Direito de Família"     data-en="Family Law">Direito de Família</div>
+            <div class="competence" data-pt="Consultoria Jurídica"   data-en="Legal Consulting">Consultoria Jurídica</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ ARTIGOS -->
+<section id="artigos" aria-labelledby="artigos-heading">
+  <div class="container">
+    <header class="section-header reveal">
+      <p class="label" data-pt="§ 04 · Artigos &amp; Manuais" data-en="§ 04 · Articles &amp; Guides">§ 04 · Artigos &amp; Manuais</p>
+      <span class="rule"></span>
+      <h2 class="section-title" id="artigos-heading">
+        <span data-pt="Artigos &amp;" data-en="Articles &amp;">Artigos &amp;</span> <em><span data-pt="Manuais" data-en="Guides">Manuais</span></em>
+      </h2>
+      <p style="margin-top:1.25rem;font-size:14px;color:var(--stone);max-width:52ch;"
+         data-pt="Análises jurídicas e guias práticos elaborados pelo escritório."
+         data-en="Legal analyses and practical guides prepared by the firm.">
+        Análises jurídicas e guias práticos elaborados pelo escritório.
+      </p>
+    </header>
+
+    <div class="artigos-grid" id="artigos-grid">
+      <div class="art-empty">Carregando publicações…</div>
+    </div>
+
+    <div style="text-align:center;margin-top:0.5rem;">
+      <a href="artigos/" class="btn-ghost"
+         data-pt="Ver todas as publicações →"
+         data-en="View all publications →">Ver todas as publicações →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ CONTATO -->
+<section id="contato" aria-labelledby="contato-heading">
+  <div class="container">
+    <header class="section-header reveal">
+      <p class="label" data-pt="§ 05 · Contato" data-en="§ 05 · Contact">§ 05 · Contato</p>
+      <span class="rule"></span>
+      <h2 class="section-title" id="contato-heading">
+        <span data-pt="Fale"    data-en="Get in">Fale</span> <em><span data-pt="conosco." data-en="touch.">conosco.</span></em>
+      </h2>
+    </header>
+
+    <div class="contato-inner">
+      <div class="contato-left reveal">
+        <p class="sobre-body" data-pt="Atendimento presencial em Igarassu/PE e remoto para todo o Brasil. Entre em contato para agendar uma consulta ou esclarecer dúvidas." data-en="In-person service in Igarassu/PE and remote service throughout Brazil. Get in touch to schedule a consultation or clarify questions.">Atendimento presencial em Igarassu/PE e remoto para todo o Brasil. Entre em contato para agendar uma consulta ou esclarecer dúvidas.</p>
+        <div class="contato-info">
+          <div class="info-row">
+            <span class="info-key" data-pt="Endereço" data-en="Address">Endereço</span>
+            <span class="info-val">Rua Carlos Paes Barretto, 153<br>Saramandaia · Igarassu / PE<br><span style="font-family:var(--ff-mono);font-size:12px;color:var(--stone-light);">CEP 53.620-600</span></span>
+          </div>
+          <div class="info-row">
+            <span class="info-key" data-pt="Telefone" data-en="Phone">Telefone</span>
+            <span class="info-val"><a href="tel:+5581995163938">+55 (81) 99516-3938</a></span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">E-mail</span>
+            <span class="info-val"><a href="mailto:juridico@paesbarretto.com.br">juridico@paesbarretto.com.br</a></span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">OAB</span>
+            <span class="info-val" style="font-family:var(--ff-mono);font-size:13px;">OAB/PE 35.286-D</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contato-right reveal">
+        <h3 class="form-title" data-pt="Envie uma <em>mensagem.</em>" data-en="Send a <em>message.</em>">Envie uma <em>mensagem.</em></h3>
+        <form id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-name" data-pt="Nome completo" data-en="Full name">Nome completo</label>
+              <input type="text" id="f-name" name="name" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="f-email">E-mail</label>
+              <input type="email" id="f-email" name="email" required autocomplete="email" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="f-area" data-pt="Área de interesse" data-en="Area of interest">Área de interesse</label>
+            <select id="f-area" name="area">
+              <option value=""             data-pt="Selecione uma área"      data-en="Select an area">Selecione uma área</option>
+              <option value="trabalhista"  data-pt="Direito Trabalhista"     data-en="Labor Law">Direito Trabalhista</option>
+              <option value="administrativo" data-pt="Direito Administrativo" data-en="Administrative Law">Direito Administrativo</option>
+              <option value="cultural"     data-pt="Direito Cultural"        data-en="Cultural Law">Direito Cultural</option>
+              <option value="civil"        data-pt="Direito Civil"           data-en="Civil Law">Direito Civil</option>
+              <option value="familia"      data-pt="Direito de Família"      data-en="Family Law">Direito de Família</option>
+              <option value="outro"        data-pt="Outro"                   data-en="Other">Outro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="f-msg" data-pt="Mensagem" data-en="Message">Mensagem</label>
+            <textarea id="f-msg" name="message" required></textarea>
+          </div>
+          <button type="submit" class="form-submit" data-pt="Enviar mensagem" data-en="Send message">Enviar mensagem</button>
+          <p class="form-notice" data-pt="Suas informações são tratadas com absoluta confidencialidade. Responderemos em até 24 horas úteis." data-en="Your information is treated with absolute confidentiality. We will respond within 24 business hours.">Suas informações são tratadas com absoluta confidencialidade. Responderemos em até 24 horas úteis.</p>
+          <div id="form-success" data-pt="Mensagem enviada com sucesso. Entraremos em contato em breve." data-en="Message sent successfully. We will be in touch shortly.">Mensagem enviada com sucesso. Entraremos em contato em breve.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ FOOTER -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-name">Paes <em>Barretto</em></p>
+        <p class="footer-sub" data-pt="Advocacia e Consultoria · Igarassu / PE" data-en="Law &amp; Consulting · Igarassu / PE">Advocacia e Consultoria · Igarassu / PE</p>
+      </div>
+      <div class="footer-right">
+        <p class="footer-copy">© <span id="year"></span> Paes Barretto. <span data-pt="Todos os direitos reservados." data-en="All rights reserved.">Todos os direitos reservados.</span></p>
+        <p class="footer-oab">OAB/PE 35.286-D · MMXXVI</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a class="fab-wa" href="https://wa.me/5581995163938" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+'use strict';
+
+// ── Ano
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// ── Idioma
+let lang = 'pt';
+const toggle = document.getElementById('lang-toggle');
+
+function applyLang(l) {
+  lang = l;
+  toggle.textContent = l === 'pt' ? 'EN' : 'PT';
+  document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
+  document.querySelectorAll('[data-pt]').forEach(el => {
+    const val = el.getAttribute('data-' + l);
+    if (!val) return;
+    if (val.includes('<')) el.innerHTML = val; else el.textContent = val;
+  });
+}
+toggle.addEventListener('click', () => applyLang(lang === 'pt' ? 'en' : 'pt'));
+
+// ── Menu mobile
+const navToggle = document.getElementById('nav-toggle');
+const navMobile = document.getElementById('nav-mobile');
+navToggle.addEventListener('click', () => {
+  const open = navMobile.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', open);
+});
+navMobile.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMobile.classList.remove('open')));
+
+// ── Nav sombra no scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// ── Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ── Formulário → WhatsApp
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name  = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const area  = document.getElementById('f-area').value;
+  const msg   = document.getElementById('f-msg').value.trim();
+  if (!name || !email || !msg) return;
+  const text = encodeURIComponent(
+    `Olá, meu nome é ${name} (${email}).\n` +
+    (area ? `Área: ${area}.\n` : '') +
+    `Mensagem: ${msg}`
+  );
+  window.open(`https://wa.me/5581995163938?text=${text}`, '_blank');
+  const s = document.getElementById('form-success');
+  s.style.display = 'block';
+  this.reset();
+  setTimeout(() => { s.style.display = 'none'; }, 6000);
+});
+
+// ── Carregar artigos na home (últimos 3)
+fetch('artigos/data.json')
+  .then(r => r.json())
+  .then(data => {
+    const todos = [
+      ...data.artigos.map(a => ({ ...a, tipo: 'artigo' })),
+      ...data.manuais.map(m => ({ ...m, tipo: 'manual' }))
+    ].sort((a, b) => new Date(b.data) - new Date(a.data)).slice(0, 3);
+
+    const grid = document.getElementById('artigos-grid');
+    grid.innerHTML = '';
+    if (!todos.length) { grid.innerHTML = '<div class="art-empty">Nenhuma publicação disponível.</div>'; return; }
+
+    todos.forEach(item => {
+      const isEN = lang === 'en';
+      const card = document.createElement('a');
+      card.href = 'artigos/' + item.arquivo;
+      card.className = 'art-card';
+      card.innerHTML = `
+        <p class="art-card-tipo">${item.tipo === 'artigo' ? 'Artigo' : 'Manual'}</p>
+        <p class="art-card-area">${isEN && item.area_en ? item.area_en : item.area}</p>
+        <h3 class="art-card-title">${isEN && item.titulo_en ? item.titulo_en : item.titulo}</h3>
+        <p class="art-card-resumo">${isEN && item.resumo_en ? item.resumo_en : item.resumo}</p>
+        <div class="art-card-footer">
+          <span class="art-card-meta">${item.data_formatada} · ${item.leitura}</span>
+          <span class="art-card-link">Ler →</span>
+        </div>`;
+      grid.appendChild(card);
+    });
+  })
+  .catch(() => {
+    document.getElementById('artigos-grid').innerHTML = '<div class="art-empty">Publicações indisponíveis no momento.</div>';
+  });
+</script>
+</body>
+</html>
