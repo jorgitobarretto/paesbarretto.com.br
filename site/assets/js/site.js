@@ -52,13 +52,8 @@
 
   /* ---------- Cabeçalho ao rolar ---------- */
   var header = $('.site-header');
-  var progress = $('.reading-progress');
   function onScroll() {
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
-    if (progress) {
-      var h = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.transform = 'scaleX(' + (h > 0 ? Math.min(window.scrollY / h, 1) : 0) + ')';
-    }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -163,77 +158,9 @@
     });
   }
 
-  /* ---------- Publicações (artigos e manuais) ---------- */
-  function parseISO(s) {
-    var p = String(s || '').split('-');
-    return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null;
-  }
-  function formatDate(s) {
-    var d = parseISO(s);
-    return d ? d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-  }
-  function loadPosts() {
-    return fetch(ROOT + 'artigos/data.json', { cache: 'no-cache' })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (data) {
-        var artigos = (data.artigos || []).map(function (a) { a.tipo = 'artigo'; return a; });
-        var manuais = (data.manuais || []).map(function (m) { m.tipo = 'manual'; return m; });
-        return artigos.concat(manuais)
-          .filter(function (p) { return p.publicado !== false; })
-          .sort(function (a, b) { return String(b.data).localeCompare(String(a.data)); });
-      });
-  }
-  function postCard(p) {
-    return '<a class="post-card" href="' + esc(ROOT + 'artigos/' + p.arquivo) + '">' +
-      '<div class="post-body">' +
-        '<div class="post-meta"><span class="badge">' + (p.tipo === 'manual' ? 'Manual' : 'Artigo') + '</span>' +
-        '<span class="badge badge--muted">' + esc(p.area) + '</span></div>' +
-        '<h3>' + esc(p.titulo) + '</h3>' +
-        '<p>' + esc(p.resumo) + '</p>' +
-      '</div>' +
-      '<div class="post-foot"><span>' + esc(formatDate(p.data)) + (p.leitura ? ' · ' + esc(p.leitura) : '') + '</span>' +
-      '<span class="link-arrow">Ler ' + icon('i-arrow') + '</span></div>' +
-    '</a>';
-  }
-  function renderPosts(container, posts, emptyMsg) {
-    container.innerHTML = posts.length
-      ? posts.map(postCard).join('')
-      : '<p class="posts-empty">' + esc(emptyMsg || 'Nenhuma publicação encontrada.') + '</p>';
-  }
-
-  // Bloco "Últimas publicações" (home e final dos artigos)
-  $$('[data-latest-posts]').forEach(function (box) {
-    var limit = Number(box.getAttribute('data-latest-posts')) || 3;
-    var exclude = box.getAttribute('data-exclude');
-    loadPosts().then(function (posts) {
-      posts = posts.filter(function (p) { return p.arquivo !== exclude; }).slice(0, limit);
-      if (!posts.length && exclude) { var sec = box.closest('section'); if (sec) sec.hidden = true; return; }
-      renderPosts(box, posts, 'Novas publicações em breve.');
-    }).catch(function () {
-      box.innerHTML = '<p class="posts-empty">Não foi possível carregar as publicações agora.</p>';
-    });
-  });
-
-  /* ---------- Compartilhar ---------- */
-  $$('[data-share]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var tipo = btn.getAttribute('data-share');
-      var url = location.href.split('#')[0];
-      var titulo = document.title;
-      if (tipo === 'whatsapp') window.open('https://wa.me/?text=' + encodeURIComponent(titulo + ' — ' + url), '_blank', 'noopener');
-      if (tipo === 'linkedin') window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url), '_blank', 'noopener');
-      if (tipo === 'copiar' && navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(function () {
-          var label = btn.querySelector('span');
-          if (label) { var old = label.textContent; label.textContent = 'Link copiado'; setTimeout(function () { label.textContent = old; }, 2000); }
-        });
-      }
-    });
-  });
-
   /* ---------- Ano no rodapé ---------- */
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  // Funções compartilhadas com outras páginas (lista de artigos, calculadora)
-  window.PB = { CONFIG: CONFIG, ROOT: ROOT, icon: icon, esc: esc, loadPosts: loadPosts, renderPosts: renderPosts, formatDate: formatDate };
+  // Funções compartilhadas com outras páginas (biblioteca, calculadora)
+  window.PB = { CONFIG: CONFIG, ROOT: ROOT, icon: icon, esc: esc };
 })();

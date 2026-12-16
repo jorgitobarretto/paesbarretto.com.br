@@ -30,18 +30,15 @@ O site antigo (uma única página no Netlify) tinha boa identidade visual, mas:
 - **Perguntas frequentes**, com marcação para aparecer no Google.
 - **Formulário de agendamento**: presencial ou online, melhor período, consentimento LGPD e envio pelo WhatsApp **ou** por e-mail.
 - **Mapa sob demanda** (o Google Maps só carrega se o visitante pedir) e botão “Como chegar”.
-- **Página de artigos** com busca e filtros por tipo e área. Os artigos agora têm barra de leitura, compartilhamento, assinatura e “Leia também”.
 - **Política de Privacidade** e página 404 personalizada.
-- **SEO técnico**: dados estruturados (escritório, FAQ e artigo), sitemap, robots, imagem de compartilhamento e favicon.
+- **SEO técnico**: dados estruturados (escritório, FAQ e biblioteca), sitemap, robots, imagem de compartilhamento e favicon.
 
 **Organização**
 - Código separado em páginas, folha de estilos e scripts reaproveitáveis.
-- Modelo pronto para novos artigos (`modelos/artigo.html`).
 - Publicação automática no GitHub Pages a cada atualização.
 
 **Decisões a confirmar**
 - A **versão em inglês** foi retirada nesta etapa, porque cobria só parte do site. Pode voltar na fase 2.
-- O manual trabalhista ficou oculto (`"publicado": false`) até o arquivo ser escrito.
 
 **Biblioteca jurídica (dezembro de 2026)**
 - Nova página **Biblioteca** (`/biblioteca/`), no menu de todas as páginas e com chamada na página inicial.
@@ -50,12 +47,13 @@ O site antigo (uma única página no Netlify) tinha boa identidade visual, mas:
 - Busca, ordem por data ou título, **leitura dentro do site** (visualizador do Google Drive), download, link direto para cada material e envio pelo WhatsApp.
 - A ponte é um Apps Script **somente leitura**, sem chaves de acesso no repositório: `integracoes/google-drive/`.
 - Política de Privacidade atualizada com as conexões ao Google Drive.
+- A seção de **artigos foi retirada** a pedido do escritório: o conteúdo jurídico do site passa a ser a Biblioteca. O artigo antigo sobre contrato intermitente continua nos arquivos do site anterior e no histórico do repositório.
 
 ## 3. Próximas fases (sugestões)
 
 ### Fase 2 — conteúdo e presença
 - Foto profissional do advogado (o espaço já está preparado).
-- Escrever o *Guia Prático de Direitos Trabalhistas* e novos artigos por área.
+- Escrever o *Guia Prático de Direitos Trabalhistas* e outros materiais por área para a Biblioteca.
 - Cadastrar o escritório no **Perfil da Empresa no Google** e no **Google Search Console** (enviar o `sitemap.xml`).
 - Estatísticas de visitas sem cookies (ex.: Cloudflare Web Analytics ou Plausible).
 - Carregar as fontes a partir do próprio site, em vez do Google Fonts (privacidade e velocidade).
@@ -64,7 +62,7 @@ O site antigo (uma única página no Netlify) tinha boa identidade visual, mas:
 ### Fase 3 — novas funcionalidades
 - **Formulário que envia direto para o e-mail**, sem depender do WhatsApp (ex.: Formspree ou Web3Forms, com plano gratuito).
 - **Agenda online** ligada ao Google Agenda, para o cliente escolher o horário da consulta.
-- **Painel de edição sem código** (ex.: Pages CMS ou Decap CMS), para publicar artigos pelo navegador.
+- **Painel de edição sem código** (ex.: Pages CMS ou Decap CMS), para alterar textos do site pelo navegador.
 - Outras ferramentas: calculadora de prazos processuais, checklist de divórcio ou inventário.
 - **Área do cliente** com login e acompanhamento de processos. Exige um serviço com banco de dados (ex.: Supabase ou Firebase), pois o GitHub Pages hospeda só páginas estáticas.
 
@@ -72,4 +70,4 @@ O site antigo (uma única página no Netlify) tinha boa identidade visual, mas:
 
 - **Ética da OAB (Provimento 205/2021)**: nada de valores de honorários, promessa de resultado, depoimentos de clientes ou linguagem de captação.
 - **Repositório público**: o GitHub Pages gratuito exige repositório público. Nunca salve senhas ou tokens nos arquivos.
-- **Revisão jurídica**: confira os artigos e a calculadora sempre que houver mudança na legislação.
+- **Revisão jurídica**: confira os materiais da Biblioteca e a calculadora sempre que houver mudança na legislação.

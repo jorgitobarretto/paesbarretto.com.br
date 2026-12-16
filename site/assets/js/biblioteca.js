@@ -264,8 +264,10 @@
       '<div class="cta-row">' +
         (tipo === 'erro'
           ? '<button class="btn btn-primary" type="button" data-recarregar>' + icon('i-refresh') + 'Tentar de novo</button>'
-          : '<a class="btn btn-primary" href="' + esc(PB.ROOT + 'artigos/') + '">Ler os artigos ' + icon('i-arrow') + '</a>') +
-        '<a class="btn btn-outline" href="' + esc(PB.ROOT + '#contato') + '">Agendar consulta</a>' +
+          : '<a class="btn btn-primary" href="' + esc(PB.ROOT + '#contato') + '">Agendar consulta ' + icon('i-arrow') + '</a>') +
+        (tipo === 'erro'
+          ? '<a class="btn btn-outline" href="' + esc(PB.ROOT + '#contato') + '">Agendar consulta</a>'
+          : '<a class="btn btn-outline" href="' + esc(PB.ROOT) + '">Página inicial</a>') +
       '</div></div>';
   }
 

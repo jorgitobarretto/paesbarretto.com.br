@@ -13,22 +13,17 @@ projeto-site/
 │   ├── index.html             ← página inicial
 │   ├── privacidade.html       ← política de privacidade (LGPD)
 │   ├── 404.html               ← página de “não encontrado”
-│   ├── artigos/
-│   │   ├── index.html         ← lista de artigos (busca e filtros)
-│   │   ├── data.json          ← cadastro dos artigos e manuais
-│   │   └── *.html             ← um arquivo por artigo
 │   ├── biblioteca/
 │   │   └── index.html         ← biblioteca ligada ao Google Drive
 │   ├── ferramentas/
 │   │   └── calculadora-rescisao.html
 │   ├── assets/
 │   │   ├── css/site.css       ← cores, fontes e visual
-│   │   ├── js/site.js         ← menu, tema escuro, formulário, artigos
+│   │   ├── js/site.js         ← menu, tema escuro, formulário e configurações
 │   │   ├── js/calculadora.js  ← regras da calculadora
 │   │   ├── js/biblioteca.js   ← cartões, busca e leitor da biblioteca
 │   │   └── img/               ← ícones, favicon e imagem de compartilhamento
 │   ├── sitemap.xml · robots.txt · site.webmanifest
-├── modelos/artigo.html        ← modelo para novos artigos
 ├── integracoes/google-drive/  ← script do Google que lê a pasta da biblioteca
 ├── .github/workflows/         ← publicação automática no GitHub Pages
 ├── README.md                  ← este guia
@@ -47,7 +42,7 @@ python -m http.server 8080 --directory site
 
 Depois acesse **http://localhost:8080** no navegador. Para parar, feche a janela ou aperte `Ctrl + C`.
 
-> Abrir o `index.html` com dois cliques não funciona por completo (os ícones e os artigos precisam de um servidor). Use o comando acima.
+> Abrir o `index.html` com dois cliques não funciona por completo (os ícones e a biblioteca precisam de um servidor). Use o comando acima.
 
 ---
 
@@ -66,32 +61,11 @@ Depois acesse **http://localhost:8080** no navegador. Para parar, feche a janela
 
 ---
 
-## Publicar um novo artigo
+## Publicar na Biblioteca
 
-1. Copie `modelos/artigo.html` para `site/artigos/` com um nome curto, sem acentos, com hífens
-   (ex.: `guarda-compartilhada.html`).
-2. Troque tudo o que estiver entre `[COLCHETES]` e escreva o texto.
-3. Cadastre o artigo em `site/artigos/data.json`, copiando um bloco existente:
+Não é preciso mexer no site: coloque o arquivo na pasta do Google Drive ligada à Biblioteca. Ele aparece em até 10 minutos. As regras da pasta (áreas, capas, resumos e destaques) e a instalação estão em [`integracoes/google-drive/LEIA-ME.md`](integracoes/google-drive/LEIA-ME.md).
 
-```json
-{
-  "titulo": "Guarda compartilhada: como funciona",
-  "area": "Direito de Família",
-  "data": "2027-01-15",
-  "leitura": "5 min",
-  "resumo": "Resumo de uma ou duas frases.",
-  "arquivo": "guarda-compartilhada.html",
-  "destaque": false,
-  "publicado": true
-}
-```
-
-4. Acrescente o endereço em `site/sitemap.xml`.
-
-O artigo aparece sozinho na página inicial (3 mais recentes), na lista de artigos e no “Leia também”.
-Para esconder um artigo sem apagá-lo, use `"publicado": false`.
-
-> Revise cada texto antes de publicar: os artigos levam seu nome e sua inscrição na OAB.
+> Revise cada material antes de colocar na pasta: o que está na Biblioteca aparece ao lado do seu nome e da sua inscrição na OAB.
 
 ---
 
