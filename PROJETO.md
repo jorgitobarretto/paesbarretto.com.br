@@ -39,6 +39,7 @@ O site antigo (uma única página no Netlify) tinha boa identidade visual, mas:
   - mais de 6 dias seguidos;
   - domingo fora da regra (3 semanas no comércio, 4 nas demais atividades, quinzenal para mulheres);
   - horas acima de 42h, ou de 40h a partir de 16/12/2027;
+  - jornada diária acima de 8h, ou de 8h24 de 16/12/2026 a 15/12/2027 (decisão do STF nas ADIs 8.041 e 8.042: sem norma coletiva, as 42h podem ser distribuídas em 5 dias de até 8h24, sem adicional sobre os 24 minutos);
   - descanso de 11h entre jornadas;
   - feriado trabalhado;
   - menor em horário noturno;

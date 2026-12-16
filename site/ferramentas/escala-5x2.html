@@ -88,8 +88,8 @@
       <h1 class="page-title">Gerador de escala <em>5x2</em></h1>
       <p class="lead">Monte a escala do mês com duas folgas por semana para cada funcionário, como exige a Emenda Constitucional 141/2026. O gerador também confere domingos, feriados, horas, intervalos, intermitentes e aprendizes. Os dados ficam só no seu navegador.</p>
       <ul class="esc-marcos" aria-label="Datas da nova regra">
-        <li><span class="mono">16/12/2026</span> 2 folgas por semana e até 42h semanais</li>
-        <li><span class="mono">16/12/2027</span> até 40h semanais</li>
+        <li><span class="mono">16/12/2026</span> 2 folgas por semana, até 42h semanais e 8h ou 8h24 por dia</li>
+        <li><span class="mono">16/12/2027</span> até 40h semanais e 8h por dia</li>
       </ul>
     </div>
   </section>
@@ -187,7 +187,16 @@
             <tbody></tbody>
           </table>
         </div>
-        <button class="btn btn-outline btn-sm" type="button" id="add-turno"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-plus"></use></svg>Adicionar turno</button>
+        <div class="esc-turnos-pe">
+          <button class="btn btn-outline btn-sm" type="button" id="add-turno"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-plus"></use></svg>Adicionar turno</button>
+          <div class="esc-jornada" role="group" aria-labelledby="t-jornada-rot">
+            <span id="t-jornada-rot">Ajustar os turnos para</span>
+            <button class="btn btn-outline btn-sm" type="button" data-jornada="480">8h por dia</button>
+            <button class="btn btn-outline btn-sm" type="button" data-jornada="504">8h24 por dia</button>
+          </div>
+        </div>
+        <p class="hint esc-jornada-dica" id="t-jornada-dica"></p>
+        <p class="hint esc-jornada-msg" id="t-jornada-msg" role="status" aria-live="polite"></p>
       </section>
 
       <!-- 3. Equipe -->
@@ -305,8 +314,8 @@
             <div class="faq-body"><p>Desde 16/12/2026, todo empregado tem direito a dois dias de repouso semanal remunerado, de 24 horas cada, juntos ou separados, um deles de preferência no domingo (CF, art. 7º, XV). Dia de feriado, férias ou afastamento não conta como uma dessas folgas. Só convenção ou acordo coletivo pode criar compensação, garantindo a média de duas folgas por semana no mês e ao menos uma por semana (CF, art. 7º, § 2º).</p></div>
           </details>
           <details class="faq-item">
-            <summary>Limite de horas: 42h agora, 40h a partir de 16/12/2027</summary>
-            <div class="faq-body"><p>O limite diário continua de 8 horas (CF, art. 7º, XIII). O semanal cai para 42 horas de 16/12/2026 a 15/12/2027 e para 40 horas a partir de 16/12/2027, sem redução de salário (EC 141/2026, arts. 2º e 6º). Passar de 8 horas por dia exige acordo de compensação ou convenção coletiva.</p></div>
+            <summary>Limite de horas: 8h ou 8h24 por dia, 42h por semana agora e 40h a partir de 16/12/2027</summary>
+            <div class="faq-body"><p>O limite semanal cai para 42 horas de 16/12/2026 a 15/12/2027 e para 40 horas a partir de 16/12/2027, sem redução de salário (EC 141/2026, arts. 2º e 6º). O limite diário é de 8 horas (CF, art. 7º, XIII), mas, na transição, o STF permitiu distribuir as 42 horas em cinco dias de até 8h24 quando não houver convenção ou acordo coletivo, sem adicional de hora extra sobre os 24 minutos além da 8ª hora (ADIs 8.041 e 8.042, cautelar do min. Flávio Dino). Por isso, de 16/12/2026 a 15/12/2027, o gerador aceita turnos de 8h ou de até 8h24. A partir de 16/12/2027 o limite volta a 8 horas por dia. Fora dessas hipóteses, passar do limite diário exige acordo de compensação ou convenção coletiva, e o excesso é hora extra.</p></div>
           </details>
           <details class="faq-item">
             <summary>No máximo 6 dias seguidos de trabalho</summary>

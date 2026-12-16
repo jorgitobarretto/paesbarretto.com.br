@@ -73,10 +73,13 @@
   }
 
   /* ---------- Regime da EC 141/2026 ---------- */
+  // diaria: limite diário sem acordo de compensação nem convenção coletiva, em minutos.
+  // Na transição (16/12/2026 a 15/12/2027), sem norma coletiva, as 42h podem ser
+  // distribuídas em 5 dias de até 8h24, sem adicional sobre os 24 minutos (STF, ADIs 8.041 e 8.042).
   function regime(s) {
-    if (s >= INICIO_40) return { horas: 40, folgas: 2, chave: '40h', nome: 'jornada de 40 horas' };
-    if (s >= INICIO_42) return { horas: 42, folgas: 2, chave: '42h', nome: 'transição: 42 horas' };
-    return { horas: 44, folgas: 1, chave: '44h', nome: 'regra anterior: 44 horas e 1 folga' };
+    if (s >= INICIO_40) return { horas: 40, folgas: 2, diaria: 480, chave: '40h', nome: 'jornada de 40 horas' };
+    if (s >= INICIO_42) return { horas: 42, folgas: 2, diaria: 504, chave: '42h', nome: 'transição: 42 horas' };
+    return { horas: 44, folgas: 1, diaria: 480, chave: '44h', nome: 'regra anterior: 44 horas e 1 folga' };
   }
 
   /* ---------- Feriados ---------- */
@@ -563,7 +566,7 @@
         if (ehTrabalho(c)) {
           r.trab++;
           var t = ctx.turnos[c];
-          if (t) { r.min += t.trabalho; r.noturno += t.noturno; turnosDaPessoa[c] = true; turnosUsados[c] = true; }
+          if (t) { r.min += t.trabalho; r.noturno += t.noturno; turnosDaPessoa[c] = true; (turnosUsados[c] = turnosUsados[c] || []).push(s); }
           if (dow(s) === 0) r.domTrab++;
           if (ctx.ehFeriado(s)) r.ferTrab.push(s);
         } else {
@@ -679,7 +682,21 @@
         } else if (t.trabalho > 600) {
           alerta('erro', 'diaria', p, datas, 'Jornada de ' + horas(t.trabalho) + ' por dia', 'Passa de 8h normais mais 2h extras.', 'CLT, art. 59');
         } else if (t.trabalho > 480) {
-          alerta('atencao', 'diaria', p, datas, 'Jornada de ' + horas(t.trabalho) + ' por dia', 'Acima de 8h por dia só com acordo de compensação ou convenção coletiva; sem isso, o excesso é hora extra.', 'CF, art. 7º, XIII; EC 141/2026, art. 7º');
+          // o limite diário depende da data: 8h24 só na transição para as 42h
+          var acima = {};
+          datas.forEach(function (s) {
+            var rg = regime(s);
+            if (t.trabalho > rg.diaria) (acima[rg.chave] = acima[rg.chave] || []).push(s);
+          });
+          Object.keys(acima).forEach(function (k) {
+            var txt = k === '42h'
+              ? 'Mesmo na transição, sem acordo de compensação ou convenção coletiva a jornada vai até 8h24 por dia; o que passar disso é hora extra.'
+              : k === '40h'
+                ? 'A partir de 16/12/2027, com 40h semanais, o limite volta a 8h por dia. Acima disso só com acordo de compensação ou convenção coletiva; sem isso, o excesso é hora extra.'
+                : 'Até 15/12/2026, acima de 8h por dia só com acordo de compensação ou convenção coletiva; sem isso, o excesso é hora extra. A jornada de 8h24 sem norma coletiva vale de 16/12/2026 a 15/12/2027.';
+            alerta('atencao', 'diaria', p, acima[k], 'Jornada de ' + horas(t.trabalho) + ' por dia', txt,
+              'CF, art. 7º, XIII; EC 141/2026, art. 7º' + (k === '44h' ? '' : '; STF, ADIs 8.041 e 8.042'));
+          });
         }
       });
       if (p.lactante) {
@@ -698,6 +715,9 @@
         else if (t.intervalo > 120) alerta('atencao', 'intervalo', null, [], nome + ': intervalo de ' + horas(t.intervalo), 'Intervalo acima de 2h só com acordo escrito ou convenção coletiva.', 'CLT, art. 71');
       } else if (t.trabalho > 240 && t.intervalo < 15) {
         alerta('erro', 'intervalo', null, [], nome + ': sem intervalo de 15 min', 'Jornada entre 4h e 6h exige intervalo de 15 minutos.', 'CLT, art. 71, § 1º');
+      }
+      if (t.trabalho > 480 && t.trabalho <= 504 && turnosUsados[id].some(function (s) { return regime(s).chave === '42h'; })) {
+        alerta('info', 'jornada', null, [], nome + ': ' + horas(t.trabalho) + ' por dia', 'De 16/12/2026 a 15/12/2027, sem convenção ou acordo coletivo, as 42 horas podem ser distribuídas em cinco dias de até 8h24. Os minutos além da 8ª hora não geram adicional de hora extra. Se houver norma coletiva, siga o que ela prevê.', 'STF, ADIs 8.041 e 8.042 (cautelar do min. Flávio Dino)');
       }
       if (t.trabalho * 5 > regMes.horas * 60) {
         alerta('atencao', 'turno', null, [], nome + ': ' + horas(t.trabalho * 5) + ' em 5 dias', 'Com cinco dias neste turno, a semana passa do limite de ' + regMes.horas + 'h.', 'EC 141/2026, art. 6º');

@@ -139,14 +139,17 @@
     var a = M.regime(ini), b = M.regime(fim), txt;
     if (a.chave === b.chave) {
       txt = a.folgas === 2
-        ? '<strong>' + esc(nomeMes(estado.mes)) + '</strong>: 2 folgas por semana e até <strong>' + a.horas + 'h semanais</strong> (EC 141/2026' + (a.horas === 42 ? ', período de transição' : '') + ').'
+        ? '<strong>' + esc(nomeMes(estado.mes)) + '</strong>: 2 folgas por semana, até <strong>' + a.horas + 'h semanais</strong> e ' +
+          (a.horas === 42 ? 'jornada de 8h ou de até <strong>8h24 por dia</strong> (EC 141/2026, período de transição; STF).' : '<strong>8h por dia</strong> (EC 141/2026).')
         : '<strong>' + esc(nomeMes(estado.mes)) + '</strong> é anterior à EC 141/2026 (valiam 44h e 1 folga). O gerador monta 5x2 mesmo assim.';
     } else {
       var muda = b.horas === 42 ? M.INICIO_42 : M.INICIO_40;
       txt = '<strong>' + esc(nomeMes(estado.mes)) + '</strong>: a regra muda no dia ' + curta(muda) + '. A partir daí, ' +
-        (b.horas === 42 ? '2 folgas por semana e até 42h semanais.' : 'o limite cai para 40h semanais.') + ' Cada semana é conferida pela regra do seu último dia.';
+        (b.horas === 42 ? '2 folgas por semana, até 42h semanais e até 8h24 por dia.' : 'o limite cai para 40h semanais e 8h por dia.') + ' Cada semana é conferida pela regra do seu último dia.';
     }
     $('#e-regime').innerHTML = icon('i-info') + '<span>' + txt + '</span>';
+    renderJornadaDica();
+    $$('tr', tbTurnos).forEach(function (row) { var t = turnoPorId(row.getAttribute('data-id')); if (t) $('[data-info]', row).innerHTML = infoTurnoHtml(t); });
   }
   function renderFeriados() {
     var ini = estado.mes + '-01', fim = D.fimDoMes(estado.mes);
@@ -220,13 +223,59 @@
   function infoTurnoHtml(t) {
     var i = M.infoTurno(t), partes = [M.horas(i.trabalho)];
     if (i.noturno) partes.push(M.horas(i.noturno) + ' noturnas');
-    var aviso = '';
+    var aviso = '', nota = '';
     if (RESERVADOS[String(t.cod || '').toUpperCase()]) aviso = 'Código reservado';
     else if (!String(t.cod || '').trim()) aviso = 'Falta o código';
     else if (estado.turnos.filter(function (x) { return String(x.cod).toUpperCase() === String(t.cod).toUpperCase(); }).length > 1) aviso = 'Código repetido';
-    else if (i.trabalho > 480) aviso = 'Acima de 8h';
-    return partes.join(' · ') + (aviso ? '<small class="t-aviso">' + aviso + '</small>' : '');
+    else if (i.trabalho > 480) {
+      var L = limitesDoMes(), maior = Math.max(L.a.diaria, L.b.diaria), menor = Math.min(L.a.diaria, L.b.diaria);
+      if (i.trabalho > maior) aviso = 'Acima de ' + M.horas(maior);
+      else if (i.trabalho > menor) aviso = L.a.diaria < L.b.diaria ? 'Acima de 8h até 15/12' : 'Acima de 8h a partir de 16/12';
+      else nota = 'Permitido na transição (STF)';
+    }
+    return partes.join(' · ') + (aviso ? '<small class="t-aviso">' + aviso + '</small>' : nota ? '<small class="t-nota">' + nota + '</small>' : '');
   }
+  // regime do primeiro e do último dia do mês (o limite diário é 8h, ou 8h24 de 16/12/2026 a 15/12/2027)
+  function limitesDoMes() {
+    return { a: M.regime(estado.mes + '-01'), b: M.regime(D.fimDoMes(estado.mes)) };
+  }
+  function renderJornadaDica() {
+    var L = limitesDoMes(), stf = 'STF, ADIs 8.041 e 8.042', txt;
+    if (L.a.chave === '42h' && L.b.chave === '42h') {
+      txt = 'A jornada pode ser de 8h ou de até 8h24 por dia. De 16/12/2026 a 15/12/2027, sem convenção ou acordo coletivo, as 42 horas podem ser distribuídas em cinco dias de até 8h24, sem adicional de hora extra sobre os 24 minutos (' + stf + ').';
+    } else if (L.a.chave === '44h' && L.b.chave === '42h') {
+      txt = 'Até 15/12 o limite é de 8h por dia. A partir de 16/12, sem convenção ou acordo coletivo, a jornada pode chegar a 8h24 (42 horas em cinco dias), sem adicional de hora extra sobre os 24 minutos (' + stf + ').';
+    } else if (L.a.chave === '42h') {
+      txt = 'Até 15/12, sem convenção ou acordo coletivo, a jornada pode chegar a 8h24 por dia (' + stf + '). A partir de 16/12, com 40 horas semanais, o limite volta a 8h por dia.';
+    } else if (L.a.chave === '40h') {
+      txt = 'A partir de 16/12/2027 o limite é de 8h por dia e 40h por semana. Mais de 8h por dia só com acordo de compensação ou convenção coletiva.';
+    } else {
+      txt = 'Até 15/12/2026 o limite é de 8h por dia; mais que isso só com acordo de compensação ou convenção coletiva. A jornada de até 8h24 sem norma coletiva vale de 16/12/2026 a 15/12/2027 (' + stf + ').';
+    }
+    $('#t-jornada-dica').textContent = txt + ' Os botões mudam só a saída dos turnos de 7h a 9h; a entrada e o intervalo continuam iguais.';
+  }
+  function ajustarJornada(alvo) {
+    var n = 0;
+    estado.turnos.forEach(function (t) {
+      var i = M.infoTurno(t);
+      if (!t.ini || i.trabalho < 420 || i.trabalho > 540) return; // só os turnos de dia inteiro
+      var fim = (i.iniMin + i.intervalo + alvo) % 1440;
+      t.fim = String(Math.floor(fim / 60)).padStart(2, '0') + ':' + String(fim % 60).padStart(2, '0');
+      n++;
+    });
+    var L = limitesDoMes(), msg;
+    if (!n) msg = 'Nenhum turno entre 7h e 9h para ajustar. Altere a saída direto na tabela.';
+    else {
+      msg = (n === 1 ? '1 turno ajustado' : n + ' turnos ajustados') + ' para ' + M.horas(alvo) + ' por dia.';
+      if (alvo > 480 && L.a.chave !== '42h' && L.b.chave !== '42h') msg += ' Atenção: neste mês o limite sem norma coletiva é de 8h por dia.';
+      else if (alvo > 480 && L.a.chave !== L.b.chave) msg += ' Atenção: ' + (L.a.chave === '42h' ? 'a partir de 16/12' : 'até 15/12') + ' o limite é de 8h por dia.';
+      salvar(); renderTurnos();
+    }
+    $('#t-jornada-msg').textContent = msg;
+  }
+  $$('[data-jornada]').forEach(function (b) {
+    b.addEventListener('click', function () { ajustarJornada(+b.getAttribute('data-jornada')); });
+  });
   function renderTurnos() {
     tbTurnos.innerHTML = estado.turnos.map(function (t) {
       return '<tr data-id="' + esc(t.id) + '">' +
@@ -675,7 +724,7 @@
     atualizarTitulo();
     var r0 = M.regime(ctx.mesFim);
     $('#r-sub').textContent = 'Semana de ' + (ctx.inicioSemana === 1 ? 'segunda a domingo' : 'domingo a sábado') + ' · ' +
-      (r0.folgas === 2 ? '2 folgas por semana e até ' + r0.horas + 'h semanais (EC 141/2026)' : 'regra anterior à EC 141/2026') +
+      (r0.folgas === 2 ? '2 folgas por semana, até ' + r0.horas + 'h semanais e ' + (r0.diaria > 480 ? 'até 8h24 por dia (EC 141/2026; STF)' : '8h por dia (EC 141/2026)') : 'regra anterior à EC 141/2026') +
       ' · gerada em ' + new Date(reg.geradoEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
     marcarDesatualizada();
     renderCards(ctx, v); renderLegenda(ctx); renderGrade(ctx, v, reg); renderAlertas(ctx, v); renderConvocacoes(ctx, v);
