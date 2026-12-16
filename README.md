@@ -16,11 +16,14 @@ projeto-site/
 │   ├── biblioteca/
 │   │   └── index.html         ← biblioteca ligada ao Google Drive
 │   ├── ferramentas/
-│   │   └── calculadora-rescisao.html
+│   │   ├── calculadora-rescisao.html
+│   │   └── escala-5x2.html    ← gerador de escala 5x2 (EC 141/2026)
 │   ├── assets/
 │   │   ├── css/site.css       ← cores, fontes e visual
 │   │   ├── js/site.js         ← menu, tema escuro, formulário e configurações
 │   │   ├── js/calculadora.js  ← regras da calculadora
+│   │   ├── js/escala-motor.js ← regras e montagem da escala 5x2
+│   │   ├── js/escala.js       ← telas do gerador de escala
 │   │   ├── js/biblioteca.js   ← cartões, busca e leitor da biblioteca
 │   │   └── img/               ← ícones, favicon e imagem de compartilhamento
 │   ├── sitemap.xml · robots.txt · site.webmanifest
@@ -57,6 +60,8 @@ Depois acesse **http://localhost:8080** no navegador. Para parar, feche a janela
 | Cores e fontes | Variáveis no topo de `site/assets/css/site.css` |
 | Materiais da Biblioteca | Na **pasta do Google Drive**: não é preciso mexer no site. Instalação e regras em [`integracoes/google-drive/LEIA-ME.md`](integracoes/google-drive/LEIA-ME.md) |
 | Endereço da ponte com o Drive | `bibliotecaApi`, em `CONFIG`, no topo de `site/assets/js/site.js` |
+| Regras da escala 5x2 (datas da EC 141/2026, feriados, limites de horas, textos dos alertas) | `site/assets/js/escala-motor.js` (as datas ficam em `INICIO_42` e `INICIO_40`; os feriados nacionais em `feriadosDoAno`) |
+| Textos e passos do gerador de escala | `site/ferramentas/escala-5x2.html` e `site/assets/js/escala.js` |
 | Foto do advogado | Salve a foto como `site/assets/img/foto-advogado.jpg` e siga o comentário `FOTO:` em `site/index.html` |
 
 ---

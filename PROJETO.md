@@ -26,6 +26,26 @@ O site antigo (uma única página no Netlify) tinha boa identidade visual, mas:
 - **Detalhes de cada área** em janelas, com a lista de serviços e um botão que já preenche a área no formulário.
 - **Como funciona o atendimento**, em 4 etapas.
 - **Calculadora de rescisão** (saldo de salário, aviso prévio proporcional, 13º, férias + 1/3, multa do FGTS), com impressão em PDF e envio do resumo pelo WhatsApp. Os resultados foram conferidos em 4 casos calculados à mão.
+- **Gerador de escala 5x2** (EC 141/2026), criado em 16/12/2026: monta a escala do mês com duas folgas por semana e confere a lei. Ele considera:
+  - mês, atividade (comércio, demais atividades ou regra da convenção coletiva), dias de funcionamento e feriados nacionais, estaduais e municipais, com a empresa aberta ou fechada;
+  - turnos com intervalo, jornada e horas noturnas calculadas;
+  - para cada funcionário: sexo, função, vínculo (CLT integral, tempo parcial, intermitente, aprendiz ou estágio), turno, data de nascimento, folgas preferidas, dias em que não pode trabalhar, férias, afastamentos, licenças e lactação;
+  - mínimo de pessoas por função, turno e dia.
+  
+  Ao gerar, distribui as folgas mantendo o mínimo, faz rodízio dos domingos e feriados e chama intermitentes só para cobrir falta, com o prazo de convocação.
+  
+  A conferência aponta:
+  - semana sem duas folgas;
+  - mais de 6 dias seguidos;
+  - domingo fora da regra (3 semanas no comércio, 4 nas demais atividades, quinzenal para mulheres);
+  - horas acima de 42h, ou de 40h a partir de 16/12/2027;
+  - descanso de 11h entre jornadas;
+  - feriado trabalhado;
+  - menor em horário noturno;
+  - limites de aprendiz, estágio e tempo parcial;
+  - intervalos.
+  
+  Cada dia pode ser ajustado à mão. A escala sai impressa (A4 deitado, com assinatura), em planilha (CSV) ou em arquivo para abrir em outro computador. O fim de um mês emenda com o começo do seguinte. Os dados ficam só no navegador de quem usa.
 - **Lista “O que levar na consulta”**, separada por área.
 - **Perguntas frequentes**, com marcação para aparecer no Google.
 - **Formulário de agendamento**: presencial ou online, melhor período, consentimento LGPD e envio pelo WhatsApp **ou** por e-mail.
@@ -71,4 +91,4 @@ O site antigo (uma única página no Netlify) tinha boa identidade visual, mas:
 
 - **Ética da OAB (Provimento 205/2021)**: nada de valores de honorários, promessa de resultado, depoimentos de clientes ou linguagem de captação.
 - **Repositório público**: o GitHub Pages gratuito exige repositório público. Nunca salve senhas ou tokens nos arquivos.
-- **Revisão jurídica**: confira os materiais da Biblioteca e a calculadora sempre que houver mudança na legislação.
+- **Revisão jurídica**: confira os materiais da Biblioteca, a calculadora e o gerador de escala sempre que houver mudança na legislação. A EC 141/2026 ainda está sendo regulamentada: acompanhe as orientações do Ministério do Trabalho e Emprego, a lei complementar para microempresas (art. 5º) e o julgamento das ações no STF, e ajuste `site/assets/js/escala-motor.js` se as regras mudarem.
