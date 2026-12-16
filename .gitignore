@@ -1,0 +1,13 @@
+# Arquivos locais do editor / sistema
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Nunca enviar senhas, tokens ou scripts com credenciais
+.env
+*.env
+deploy-github.ps1
+*token*
+*.bak

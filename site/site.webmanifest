@@ -1,0 +1,12 @@
+{
+  "name": "Paes Barretto · Advocacia e Consultoria",
+  "short_name": "Paes Barretto",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#FAF6EB",
+  "theme_color": "#1A2110",
+  "icons": [
+    { "src": "assets/img/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "assets/img/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }
+  ]
+}

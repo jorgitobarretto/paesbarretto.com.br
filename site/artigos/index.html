@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artigos e Manuais · Paes Barretto Advocacia</title>
+  <meta name="description" content="Análises jurídicas e guias práticos elaborados pelo escritório Paes Barretto · Advocacia e Consultoria, em Igarassu/PE.">
+  <link rel="canonical" href="https://paesbarretto.com.br/artigos/">
+  <meta name="theme-color" content="#1A2110">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Artigos e Manuais · Paes Barretto">
+  <meta property="og:description" content="Análises jurídicas e guias práticos elaborados pelo escritório.">
+  <meta property="og:url" content="https://paesbarretto.com.br/artigos/">
+  <meta property="og:image" content="https://paesbarretto.com.br/assets/img/og-image.png">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var r=document.documentElement;r.classList.add('js');try{var t=localStorage.getItem('pb-theme');if(t)r.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="Paes Barretto — página inicial">
+      <svg class="brand-mono" viewBox="0 0 490 584" aria-hidden="true"><use href="../assets/img/icons.svg#monograma"></use></svg>
+      <span class="brand-text"><strong>Paes Barretto</strong><span>Advocacia e Consultoria</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Principal">
+      <ul>
+        <li><a href="../#atuacao">Atuação</a></li>
+        <li><a href="../#escritorio">Escritório</a></li>
+        <li><a href="../#ferramentas">Ferramentas</a></li>
+        <li><a href="./" aria-current="page">Artigos</a></li>
+        <li><a href="../#duvidas">Dúvidas</a></li>
+        <li><a href="../#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Usar tema escuro">
+        <svg class="icon ico-moon" aria-hidden="true"><use href="../assets/img/icons.svg#i-moon"></use></svg>
+        <svg class="icon ico-sun" aria-hidden="true"><use href="../assets/img/icons.svg#i-sun"></use></svg>
+      </button>
+      <a class="btn btn-primary header-cta" href="../#contato">Agendar consulta</a>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-controls="mobile-nav" aria-expanded="false" aria-label="Abrir menu">
+        <svg class="icon ico-menu" aria-hidden="true"><use href="../assets/img/icons.svg#i-menu"></use></svg>
+        <svg class="icon ico-close" aria-hidden="true"><use href="../assets/img/icons.svg#i-close"></use></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Menu">
+  <a href="../#atuacao">Áreas de atuação</a>
+  <a href="../#escritorio">O escritório</a>
+  <a href="../#ferramentas">Ferramentas</a>
+  <a href="./" aria-current="page">Artigos e manuais</a>
+  <a href="../#duvidas">Dúvidas frequentes</a>
+  <a href="../#contato">Contato</a>
+  <a class="btn btn-primary" href="../#contato">Agendar consulta</a>
+</nav>
+
+<main id="conteudo">
+  <section class="page-hero">
+    <div class="container">
+      <ol class="breadcrumb" aria-label="Você está em">
+        <li><a href="../">Início</a></li>
+        <li aria-current="page">Artigos e manuais</li>
+      </ol>
+      <h1 class="page-title">Artigos &amp; <em>manuais</em></h1>
+      <p class="lead">Análises jurídicas e guias práticos elaborados pelo escritório, em linguagem clara.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Publicações">
+    <div class="container">
+      <div class="toolbar">
+        <label class="search">
+          <span class="sr-only">Buscar publicações</span>
+          <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-search"></use></svg>
+          <input type="search" id="busca" placeholder="Buscar por tema, palavra-chave…" autocomplete="off">
+        </label>
+        <div class="filters" role="group" aria-label="Filtrar por tipo">
+          <button class="filter-btn" type="button" data-tipo="" aria-pressed="true">Todos</button>
+          <button class="filter-btn" type="button" data-tipo="artigo" aria-pressed="false">Artigos</button>
+          <button class="filter-btn" type="button" data-tipo="manual" aria-pressed="false">Manuais</button>
+        </div>
+      </div>
+      <div class="filters" id="filtro-area" role="group" aria-label="Filtrar por área" style="margin-bottom:1.5rem"></div>
+      <p class="results-count" id="contagem" aria-live="polite"></p>
+      <div class="posts-grid" id="lista">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <aside class="cta-band" aria-label="Agendar consulta">
+      <div>
+        <h2>Precisa de orientação <em>sobre o seu caso?</em></h2>
+        <p>Os artigos são informativos. Para uma análise específica, agende uma consulta presencial ou online.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-light" href="../#contato">Agendar consulta</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../" aria-label="Paes Barretto — página inicial">
+          <svg class="brand-mono" viewBox="0 0 490 584" aria-hidden="true"><use href="../assets/img/icons.svg#monograma"></use></svg>
+          <span class="brand-text"><strong>Paes Barretto</strong><span>Advocacia e Consultoria</span></span>
+        </a>
+        <p class="footer-about">Advocacia e consultoria jurídica em Igarassu/PE, com atendimento presencial e online para todo o Brasil.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Navegação</h2>
+        <ul>
+          <li><a href="../#atuacao">Áreas de atuação</a></li>
+          <li><a href="../#escritorio">O escritório</a></li>
+          <li><a href="./">Artigos e manuais</a></li>
+          <li><a href="../ferramentas/calculadora-rescisao.html">Calculadora de rescisão</a></li>
+          <li><a href="../#duvidas">Dúvidas frequentes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Atuação</h2>
+        <ul>
+          <li><a href="../#atuacao">Direito do Trabalho</a></li>
+          <li><a href="../#atuacao">Direito Administrativo</a></li>
+          <li><a href="../#atuacao">Direito Cultural</a></li>
+          <li><a href="../#atuacao">Direito Civil</a></li>
+          <li><a href="../#atuacao">Direito de Família</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Contato</h2>
+        <ul>
+          <li><a href="tel:+5581995163938">+55 (81) 99516-3938</a></li>
+          <li><a href="mailto:juridico@paesbarretto.com.br">juridico@paesbarretto.com.br</a></li>
+          <li>Rua Carlos Paes Barretto, 153<br>Saramandaia · Igarassu / PE</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Paes Barretto · Advocacia e Consultoria</span>
+      <span class="mono">OAB/PE 35.286-D</span>
+      <a href="../privacidade.html">Política de Privacidade</a>
+    </div>
+    <p class="footer-legal">As informações deste site têm caráter exclusivamente informativo e não constituem aconselhamento jurídico, em conformidade com o Provimento nº 205/2021 do Conselho Federal da OAB.</p>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/5581995163938?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">
+  <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-whatsapp"></use></svg><span>WhatsApp</span>
+</a>
+
+<script src="../assets/js/site.js"></script>
+<script>
+  /* Lista de publicações com busca e filtros */
+  (function () {
+    var lista = document.getElementById('lista');
+    var contagem = document.getElementById('contagem');
+    var busca = document.getElementById('busca');
+    var filtroArea = document.getElementById('filtro-area');
+    var estado = { tipo: '', area: '', termo: '' };
+    var todos = [];
+
+    function normalizar(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+
+    function aplicar() {
+      var t = normalizar(estado.termo);
+      var itens = todos.filter(function (p) {
+        if (estado.tipo && p.tipo !== estado.tipo) return false;
+        if (estado.area && p.area !== estado.area) return false;
+        if (t && normalizar(p.titulo + ' ' + p.resumo + ' ' + p.area).indexOf(t) === -1) return false;
+        return true;
+      });
+      PB.renderPosts(lista, itens, 'Nenhuma publicação encontrada com esses filtros.');
+      contagem.textContent = itens.length === 1 ? '1 publicação' : itens.length + ' publicações';
+    }
+
+    function marcar(grupo, botao) {
+      grupo.querySelectorAll('.filter-btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b === botao)); });
+    }
+
+    document.querySelectorAll('[data-tipo]').forEach(function (b) {
+      b.addEventListener('click', function () { estado.tipo = b.getAttribute('data-tipo'); marcar(b.parentNode, b); aplicar(); });
+    });
+    busca.addEventListener('input', function () { estado.termo = busca.value; aplicar(); });
+
+    PB.loadPosts().then(function (posts) {
+      todos = posts;
+      var areas = posts.map(function (p) { return p.area; }).filter(function (a, i, arr) { return a && arr.indexOf(a) === i; }).sort();
+      if (areas.length > 1) {
+        var html = '<button class="filter-btn" type="button" data-area="" aria-pressed="true">Todas as áreas</button>' +
+          areas.map(function (a) { return '<button class="filter-btn" type="button" data-area="' + PB.esc(a) + '" aria-pressed="false">' + PB.esc(a) + '</button>'; }).join('');
+        filtroArea.innerHTML = html;
+        filtroArea.querySelectorAll('[data-area]').forEach(function (b) {
+          b.addEventListener('click', function () { estado.area = b.getAttribute('data-area'); marcar(filtroArea, b); aplicar(); });
+        });
+      } else {
+        filtroArea.hidden = true;
+      }
+      aplicar();
+    }).catch(function () {
+      lista.innerHTML = '<p class="posts-empty">Não foi possível carregar as publicações agora.</p>';
+    });
+  })();
+</script>
+</body>
+</html>

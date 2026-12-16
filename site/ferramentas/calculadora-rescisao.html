@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de rescisão trabalhista · Paes Barretto Advocacia</title>
+  <meta name="description" content="Calcule uma estimativa gratuita das verbas rescisórias: saldo de salário, aviso prévio, 13º, férias e multa do FGTS. Ferramenta informativa do escritório Paes Barretto, Igarassu/PE.">
+  <link rel="canonical" href="https://paesbarretto.com.br/ferramentas/calculadora-rescisao.html">
+  <meta name="theme-color" content="#1A2110">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Calculadora de rescisão trabalhista · Paes Barretto">
+  <meta property="og:description" content="Estimativa gratuita das verbas rescisórias em menos de um minuto.">
+  <meta property="og:url" content="https://paesbarretto.com.br/ferramentas/calculadora-rescisao.html">
+  <meta property="og:image" content="https://paesbarretto.com.br/assets/img/og-image.png">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var r=document.documentElement;r.classList.add('js');try{var t=localStorage.getItem('pb-theme');if(t)r.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="Paes Barretto — página inicial">
+      <svg class="brand-mono" viewBox="0 0 490 584" aria-hidden="true"><use href="../assets/img/icons.svg#monograma"></use></svg>
+      <span class="brand-text"><strong>Paes Barretto</strong><span>Advocacia e Consultoria</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Principal">
+      <ul>
+        <li><a href="../#atuacao">Atuação</a></li>
+        <li><a href="../#escritorio">Escritório</a></li>
+        <li><a href="../#ferramentas" aria-current="page">Ferramentas</a></li>
+        <li><a href="../artigos/">Artigos</a></li>
+        <li><a href="../#duvidas">Dúvidas</a></li>
+        <li><a href="../#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Usar tema escuro">
+        <svg class="icon ico-moon" aria-hidden="true"><use href="../assets/img/icons.svg#i-moon"></use></svg>
+        <svg class="icon ico-sun" aria-hidden="true"><use href="../assets/img/icons.svg#i-sun"></use></svg>
+      </button>
+      <a class="btn btn-primary header-cta" href="../#contato">Agendar consulta</a>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-controls="mobile-nav" aria-expanded="false" aria-label="Abrir menu">
+        <svg class="icon ico-menu" aria-hidden="true"><use href="../assets/img/icons.svg#i-menu"></use></svg>
+        <svg class="icon ico-close" aria-hidden="true"><use href="../assets/img/icons.svg#i-close"></use></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Menu">
+  <a href="../#atuacao">Áreas de atuação</a>
+  <a href="../#escritorio">O escritório</a>
+  <a href="../#ferramentas">Ferramentas</a>
+  <a href="../artigos/">Artigos e manuais</a>
+  <a href="../#duvidas">Dúvidas frequentes</a>
+  <a href="../#contato">Contato</a>
+  <a class="btn btn-primary" href="../#contato">Agendar consulta</a>
+</nav>
+
+<main id="conteudo">
+  <section class="page-hero">
+    <div class="container">
+      <ol class="breadcrumb" aria-label="Você está em">
+        <li><a href="../">Início</a></li>
+        <li><a href="../#ferramentas">Ferramentas</a></li>
+        <li aria-current="page">Calculadora de rescisão</li>
+      </ol>
+      <h1 class="page-title">Calculadora de <em>rescisão</em></h1>
+      <p class="lead">Estime as verbas rescisórias a partir do salário, das datas e do motivo do desligamento. Os dados ficam só no seu navegador — nada é enviado ao escritório sem que você peça.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container calc-grid">
+      <form id="calc-form" class="panel" novalidate>
+        <h2>Seus <em>dados</em></h2>
+        <div class="form-grid">
+          <div class="field field--full">
+            <label for="c-salario">Último salário bruto mensal</label>
+            <div class="input-prefix"><span>R$</span><input id="c-salario" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" required></div>
+            <span class="hint">Valor antes dos descontos. Se recebia horas extras ou comissões habituais, some a média.</span>
+          </div>
+          <div class="field">
+            <label for="c-admissao">Data de admissão</label>
+            <input id="c-admissao" type="date" required>
+          </div>
+          <div class="field">
+            <label for="c-desligamento">Último dia de trabalho</label>
+            <input id="c-desligamento" type="date" required>
+          </div>
+          <div class="field field--full">
+            <label for="c-motivo">Motivo do desligamento</label>
+            <select id="c-motivo">
+              <option value="sem_justa">Dispensa sem justa causa (pelo empregador)</option>
+              <option value="pedido">Pedido de demissão</option>
+              <option value="acordo">Acordo entre as partes (art. 484-A da CLT)</option>
+              <option value="justa_causa">Dispensa por justa causa</option>
+            </select>
+          </div>
+          <fieldset class="field field--full" id="grupo-aviso-empregador">
+            <legend>Aviso prévio</legend>
+            <div class="segmented">
+              <label><input type="radio" name="avisoEmpregador" value="indenizado" checked><span>Indenizado (não trabalhado)</span></label>
+              <label><input type="radio" name="avisoEmpregador" value="trabalhado"><span>Trabalhado</span></label>
+            </div>
+            <span class="hint">Se o aviso foi indenizado, informe acima o dia da dispensa.</span>
+          </fieldset>
+          <fieldset class="field field--full" id="grupo-aviso-empregado" hidden>
+            <legend>Aviso prévio</legend>
+            <div class="segmented">
+              <label><input type="radio" name="avisoEmpregado" value="cumprido" checked><span>Cumpri o aviso</span></label>
+              <label><input type="radio" name="avisoEmpregado" value="dispensado"><span>Fui dispensado de cumprir</span></label>
+              <label><input type="radio" name="avisoEmpregado" value="nao_cumprido"><span>Não cumpri</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="c-ferias">Férias vencidas não tiradas</label>
+            <select id="c-ferias">
+              <option value="0">Nenhuma</option>
+              <option value="1">1 período</option>
+              <option value="2">2 períodos</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-fgts">Saldo do FGTS <span class="opt">(opcional)</span></label>
+            <div class="input-prefix"><span>R$</span><input id="c-fgts" type="text" inputmode="decimal" autocomplete="off" placeholder="estimado se vazio"></div>
+          </div>
+        </div>
+        <p class="form-error" id="calc-erro" role="alert"></p>
+        <div class="cta-row no-print">
+          <button class="btn btn-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-calc"></use></svg>Calcular</button>
+          <button class="btn btn-outline" type="reset">Limpar</button>
+        </div>
+      </form>
+
+      <div class="calc-result">
+        <div class="panel" id="calc-output" aria-live="polite"></div>
+        <p class="note">
+          <strong>Importante:</strong> esta é uma estimativa simplificada e informativa, com valores brutos (sem INSS e IR). Não considera horas extras, adicionais, comissões, médias variáveis, convenções coletivas nem as multas dos arts. 467 e 477 da CLT. Não substitui a conferência do termo de rescisão nem a análise de um advogado.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../" aria-label="Paes Barretto — página inicial">
+          <svg class="brand-mono" viewBox="0 0 490 584" aria-hidden="true"><use href="../assets/img/icons.svg#monograma"></use></svg>
+          <span class="brand-text"><strong>Paes Barretto</strong><span>Advocacia e Consultoria</span></span>
+        </a>
+        <p class="footer-about">Advocacia e consultoria jurídica em Igarassu/PE, com atendimento presencial e online para todo o Brasil.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Navegação</h2>
+        <ul>
+          <li><a href="../#atuacao">Áreas de atuação</a></li>
+          <li><a href="../#escritorio">O escritório</a></li>
+          <li><a href="../artigos/">Artigos e manuais</a></li>
+          <li><a href="calculadora-rescisao.html">Calculadora de rescisão</a></li>
+          <li><a href="../#duvidas">Dúvidas frequentes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Atuação</h2>
+        <ul>
+          <li><a href="../#atuacao">Direito do Trabalho</a></li>
+          <li><a href="../#atuacao">Direito Administrativo</a></li>
+          <li><a href="../#atuacao">Direito Cultural</a></li>
+          <li><a href="../#atuacao">Direito Civil</a></li>
+          <li><a href="../#atuacao">Direito de Família</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Contato</h2>
+        <ul>
+          <li><a href="tel:+5581995163938">+55 (81) 99516-3938</a></li>
+          <li><a href="mailto:juridico@paesbarretto.com.br">juridico@paesbarretto.com.br</a></li>
+          <li>Rua Carlos Paes Barretto, 153<br>Saramandaia · Igarassu / PE</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Paes Barretto · Advocacia e Consultoria</span>
+      <span class="mono">OAB/PE 35.286-D</span>
+      <a href="../privacidade.html">Política de Privacidade</a>
+    </div>
+    <p class="footer-legal">As informações deste site têm caráter exclusivamente informativo e não constituem aconselhamento jurídico, em conformidade com o Provimento nº 205/2021 do Conselho Federal da OAB.</p>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/5581995163938?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">
+  <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#i-whatsapp"></use></svg><span>WhatsApp</span>
+</a>
+
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/calculadora.js"></script>
+</body>
+</html>

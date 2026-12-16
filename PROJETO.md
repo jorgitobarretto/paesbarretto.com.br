@@ -1,0 +1,67 @@
+# Projeto de atualização do site — Paes Barretto
+
+Dezembro de 2026
+
+## 1. Diagnóstico do site anterior
+
+O site antigo (uma única página no Netlify) tinha boa identidade visual, mas:
+
+- a seção **Artigos** não funcionava no ar: o endereço `/artigos/` dava erro 404, porque a pasta nunca foi publicada;
+- o manual “Guia Prático de Direitos Trabalhistas” estava cadastrado, mas o arquivo não existia;
+- não havia favicon, imagem de compartilhamento, `sitemap.xml`, `robots.txt` nem dados estruturados para o Google;
+- não havia política de privacidade, apesar de o formulário coletar dados (LGPD);
+- o contato era só por WhatsApp, e a versão em inglês cobria apenas parte do conteúdo;
+- tudo ficava em um único arquivo, o que dificultava acrescentar páginas.
+
+## 2. O que mudou nesta versão
+
+**Visual**
+- Hero escuro com o monograma, tipografia maior e cartão do advogado com OAB e formas de atendimento.
+- Cartões com ícones, cantos arredondados, animações suaves e cabeçalho fixo translúcido.
+- **Tema escuro** opcional (botão de lua no topo), que fica salvo no navegador do visitante.
+- Layout revisado para celular, com menu em tela cheia.
+- Mantidos a paleta oliva, as fontes e o monograma PB da marca.
+
+**Novas funções**
+- **Detalhes de cada área** em janelas, com a lista de serviços e um botão que já preenche a área no formulário.
+- **Como funciona o atendimento**, em 4 etapas.
+- **Calculadora de rescisão** (saldo de salário, aviso prévio proporcional, 13º, férias + 1/3, multa do FGTS), com impressão em PDF e envio do resumo pelo WhatsApp. Os resultados foram conferidos em 4 casos calculados à mão.
+- **Lista “O que levar na consulta”**, separada por área.
+- **Perguntas frequentes**, com marcação para aparecer no Google.
+- **Formulário de agendamento**: presencial ou online, melhor período, consentimento LGPD e envio pelo WhatsApp **ou** por e-mail.
+- **Mapa sob demanda** (o Google Maps só carrega se o visitante pedir) e botão “Como chegar”.
+- **Página de artigos** com busca e filtros por tipo e área. Os artigos agora têm barra de leitura, compartilhamento, assinatura e “Leia também”.
+- **Política de Privacidade** e página 404 personalizada.
+- **SEO técnico**: dados estruturados (escritório, FAQ e artigo), sitemap, robots, imagem de compartilhamento e favicon.
+
+**Organização**
+- Código separado em páginas, folha de estilos e scripts reaproveitáveis.
+- Modelo pronto para novos artigos (`modelos/artigo.html`).
+- Publicação automática no GitHub Pages a cada atualização.
+
+**Decisões a confirmar**
+- A **versão em inglês** foi retirada nesta etapa, porque cobria só parte do site. Pode voltar na fase 2.
+- O manual trabalhista ficou oculto (`"publicado": false`) até o arquivo ser escrito.
+
+## 3. Próximas fases (sugestões)
+
+### Fase 2 — conteúdo e presença
+- Foto profissional do advogado (o espaço já está preparado).
+- Escrever o *Guia Prático de Direitos Trabalhistas* e novos artigos por área.
+- Cadastrar o escritório no **Perfil da Empresa no Google** e no **Google Search Console** (enviar o `sitemap.xml`).
+- Estatísticas de visitas sem cookies (ex.: Cloudflare Web Analytics ou Plausible).
+- Carregar as fontes a partir do próprio site, em vez do Google Fonts (privacidade e velocidade).
+- Versão em inglês completa, se fizer sentido para o público.
+
+### Fase 3 — novas funcionalidades
+- **Formulário que envia direto para o e-mail**, sem depender do WhatsApp (ex.: Formspree ou Web3Forms, com plano gratuito).
+- **Agenda online** ligada ao Google Agenda, para o cliente escolher o horário da consulta.
+- **Painel de edição sem código** (ex.: Pages CMS ou Decap CMS), para publicar artigos pelo navegador.
+- Outras ferramentas: calculadora de prazos processuais, checklist de divórcio ou inventário.
+- **Área do cliente** com login e acompanhamento de processos. Exige um serviço com banco de dados (ex.: Supabase ou Firebase), pois o GitHub Pages hospeda só páginas estáticas.
+
+## 4. Cuidados permanentes
+
+- **Ética da OAB (Provimento 205/2021)**: nada de valores de honorários, promessa de resultado, depoimentos de clientes ou linguagem de captação.
+- **Repositório público**: o GitHub Pages gratuito exige repositório público. Nunca salve senhas ou tokens nos arquivos.
+- **Revisão jurídica**: confira os artigos e a calculadora sempre que houver mudança na legislação.
