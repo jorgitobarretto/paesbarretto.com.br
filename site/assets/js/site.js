@@ -9,7 +9,11 @@
   var CONFIG = {
     whatsapp: '5581995163938',
     email: 'juridico@paesbarretto.com.br',
-    endereco: 'Rua Carlos Paes Barretto, 153 - Saramandaia, Igarassu - PE, 53620-600'
+    endereco: 'Rua Carlos Paes Barretto, 153 - Saramandaia, Igarassu - PE, 53620-600',
+    // Biblioteca: endereço do Apps Script que lê a pasta do Google Drive
+    // (termina em /exec). Vazio = a página mostra "em organização".
+    // Como obter: integracoes/google-drive/LEIA-ME.md
+    bibliotecaApi: ''
   };
 
   // Endereços calculados a partir da localização deste arquivo,
@@ -72,7 +76,7 @@
   if (menuBtn) menuBtn.addEventListener('click', function () { setMenu(!mobileNav.classList.contains('is-open')); });
   $$('#mobile-nav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
   window.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
-  window.addEventListener('resize', function () { if (window.innerWidth > 1080) setMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1200) setMenu(false); });
 
   /* ---------- Animação de entrada ---------- */
   if ('IntersectionObserver' in window) {

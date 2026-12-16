@@ -43,6 +43,14 @@ O site antigo (uma única página no Netlify) tinha boa identidade visual, mas:
 - A **versão em inglês** foi retirada nesta etapa, porque cobria só parte do site. Pode voltar na fase 2.
 - O manual trabalhista ficou oculto (`"publicado": false`) até o arquivo ser escrito.
 
+**Biblioteca jurídica (dezembro de 2026)**
+- Nova página **Biblioteca** (`/biblioteca/`), no menu de todas as páginas e com chamada na página inicial.
+- Os materiais vêm de uma **pasta do Google Drive**: o arquivo colocado na pasta aparece no site em até 10 minutos, sem editar código.
+- Subpastas viram áreas com filtro. O mesmo material em PDF e Word aparece uma vez só, com os dois downloads. Também há capa (1ª página do PDF, imagem "Capa - …" ou capa desenhada), resumo pela descrição do Drive e destaque pela estrela.
+- Busca, ordem por data ou título, **leitura dentro do site** (visualizador do Google Drive), download, link direto para cada material e envio pelo WhatsApp.
+- A ponte é um Apps Script **somente leitura**, sem chaves de acesso no repositório: `integracoes/google-drive/`.
+- Política de Privacidade atualizada com as conexões ao Google Drive.
+
 ## 3. Próximas fases (sugestões)
 
 ### Fase 2 — conteúdo e presença

@@ -17,15 +17,19 @@ projeto-site/
 │   │   ├── index.html         ← lista de artigos (busca e filtros)
 │   │   ├── data.json          ← cadastro dos artigos e manuais
 │   │   └── *.html             ← um arquivo por artigo
+│   ├── biblioteca/
+│   │   └── index.html         ← biblioteca ligada ao Google Drive
 │   ├── ferramentas/
 │   │   └── calculadora-rescisao.html
 │   ├── assets/
 │   │   ├── css/site.css       ← cores, fontes e visual
 │   │   ├── js/site.js         ← menu, tema escuro, formulário, artigos
 │   │   ├── js/calculadora.js  ← regras da calculadora
+│   │   ├── js/biblioteca.js   ← cartões, busca e leitor da biblioteca
 │   │   └── img/               ← ícones, favicon e imagem de compartilhamento
 │   ├── sitemap.xml · robots.txt · site.webmanifest
 ├── modelos/artigo.html        ← modelo para novos artigos
+├── integracoes/google-drive/  ← script do Google que lê a pasta da biblioteca
 ├── .github/workflows/         ← publicação automática no GitHub Pages
 ├── README.md                  ← este guia
 └── PROJETO.md                 ← o que mudou e próximos passos
@@ -56,6 +60,8 @@ Depois acesse **http://localhost:8080** no navegador. Para parar, feche a janela
 | Perguntas frequentes | `site/index.html`, seção `DÚVIDAS` — e repita a mesma pergunta no bloco `FAQPage` do topo (ajuda no Google) |
 | Telefone, WhatsApp e e-mail | Procure e substitua em todos os arquivos `.html` e em `CONFIG`, no topo de `site/assets/js/site.js` |
 | Cores e fontes | Variáveis no topo de `site/assets/css/site.css` |
+| Materiais da Biblioteca | Na **pasta do Google Drive**: não é preciso mexer no site. Instalação e regras em [`integracoes/google-drive/LEIA-ME.md`](integracoes/google-drive/LEIA-ME.md) |
+| Endereço da ponte com o Drive | `bibliotecaApi`, em `CONFIG`, no topo de `site/assets/js/site.js` |
 | Foto do advogado | Salve a foto como `site/assets/img/foto-advogado.jpg` e siga o comentário `FOTO:` em `site/index.html` |
 
 ---
