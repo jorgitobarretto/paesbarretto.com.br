@@ -17,11 +17,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publicar:
+  empacotar:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Baixar os arquivos do repositório
         uses: actions/checkout@v7
@@ -34,6 +31,36 @@ jobs:
         with:
           path: site
 
+  # A publicação fica numa etapa separada e tenta de novo se o pacote ainda
+  # não aparecer: o GitHub às vezes demora a listá-lo logo depois do envio
+  # (problema conhecido: github.com/actions/deploy-pages/issues/451).
+  publicar:
+    needs: empacotar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.tentativa1.outputs.page_url || steps.tentativa2.outputs.page_url || steps.tentativa3.outputs.page_url }}
+    steps:
       - name: Publicar
-        id: deployment
+        id: tentativa1
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Aguardar antes de tentar de novo
+        if: steps.tentativa1.outcome == 'failure'
+        run: sleep 30
+
+      - name: Publicar (2ª tentativa)
+        id: tentativa2
+        if: steps.tentativa1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Aguardar mais um pouco
+        if: steps.tentativa1.outcome == 'failure' && steps.tentativa2.outcome == 'failure'
+        run: sleep 90
+
+      - name: Publicar (3ª tentativa)
+        id: tentativa3
+        if: steps.tentativa1.outcome == 'failure' && steps.tentativa2.outcome == 'failure'
         uses: actions/deploy-pages@v5
