@@ -107,6 +107,10 @@ O GitHub Pages gratuito exige **repositório público**. Por isso, nunca coloque
 | AAAA | @ | 2606:50c0:8002::153 |
 | AAAA | @ | 2606:50c0:8003::153 |
 | CNAME | www | jorgitobarretto.github.io |
+| TXT | _github-pages-challenge-jorgitobarretto | d4264dc71b946ae6ef916ce33f53d0 |
+
+   O TXT verifica o domínio na conta do GitHub (*Settings da conta → Pages → Verified domains*): depois
+   da propagação, clique em **Verify** lá. Isso impede que outra conta publique um site com este domínio.
 
    **Não mexa** nos registros do e-mail (Zoho): MX `mx.zoho.com`, `mx2.zoho.com` e `mx3.zoho.com`,
    o TXT do SPF (`v=spf1 include:zohomail.com ~all`), os TXT de verificação da Zoho e qualquer `_domainkey`.
@@ -116,8 +120,6 @@ A propagação leva de minutos a 24 h. Enquanto isso, o site antigo continua no 
 Quando *Settings → Pages* mostrar a verificação de DNS concluída, marque **Enforce HTTPS**
 (o certificado pode levar até 1 h para sair). Depois que o novo estiver funcionando, o site antigo
 no Netlify pode ser desativado.
-
-> Recomendado: verifique o domínio na sua conta (*Settings da conta → Pages → Add a domain*), para que ninguém mais possa usá-lo no GitHub.
 
 ## Atualizações seguintes
 
