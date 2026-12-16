@@ -46,6 +46,7 @@ O site antigo (uma única página no Netlify) tinha boa identidade visual, mas:
 - Subpastas viram áreas com filtro. O mesmo material em PDF e Word aparece uma vez só, com os dois downloads. Também há capa (1ª página do PDF, imagem "Capa - …" ou capa desenhada), resumo pela descrição do Drive e destaque pela estrela.
 - Busca, ordem por data ou título, **leitura dentro do site** (visualizador do Google Drive), download, link direto para cada material e envio pelo WhatsApp.
 - A ponte é um Apps Script **somente leitura**, sem chaves de acesso no repositório: `integracoes/google-drive/`.
+- **Instalada em 16/12/2026**: projeto "Biblioteca do site" no Apps Script da conta do escritório, lendo a pasta *Paes Barretto Advocacia e Consultoria › Biblioteca* (compartilhada como "Qualquer pessoa com o link — Leitor"). Primeiro material: o e-book *Hipóteses de Justa Causa* (PDF), com capa própria.
 - Política de Privacidade atualizada com as conexões ao Google Drive.
 - A seção de **artigos foi retirada** a pedido do escritório: o conteúdo jurídico do site passa a ser a Biblioteca. O artigo antigo sobre contrato intermitente continua nos arquivos do site anterior e no histórico do repositório.
 

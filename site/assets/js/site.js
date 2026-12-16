@@ -13,7 +13,7 @@
     // Biblioteca: endereço do Apps Script que lê a pasta do Google Drive
     // (termina em /exec). Vazio = a página mostra "em organização".
     // Como obter: integracoes/google-drive/LEIA-ME.md
-    bibliotecaApi: ''
+    bibliotecaApi: 'https://script.google.com/macros/s/AKfycbznili0clUk7ciVaFgTtFOCZVfKxECMD6DdiQBcJq-sQvJnpNyZnBNYV-cn_U6JiB3_/exec'
   };
 
   // Endereços calculados a partir da localização deste arquivo,
