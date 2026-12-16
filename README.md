@@ -85,7 +85,16 @@ O GitHub Pages gratuito exige **repositório público**. Por isso, nunca coloque
    A primeira publicação acontece em seguida (acompanhe na aba *Actions*).
 4. **Domínio próprio**: em *Settings → Pages → Custom domain*, digite `paesbarretto.com.br` e salve.
    Marque *Enforce HTTPS* quando a opção ficar disponível.
-5. **DNS** (no painel onde o domínio foi registrado, ex.: Registro.br), troque os registros atuais por:
+5. **DNS** (no Registro.br, que é onde fica a zona do domínio): troque só os registros do site.
+
+   **Apague** os que apontam para o Netlify:
+
+| Tipo | Nome | Valor atual |
+|---|---|---|
+| A | @ | 75.2.60.5 |
+| CNAME | www | apex-loadbalancer.netlify.com |
+
+   **Crie** os do GitHub Pages:
 
 | Tipo | Nome | Valor |
 |---|---|---|
@@ -93,10 +102,20 @@ O GitHub Pages gratuito exige **repositório público**. Por isso, nunca coloque
 | A | @ | 185.199.109.153 |
 | A | @ | 185.199.110.153 |
 | A | @ | 185.199.111.153 |
-| CNAME | www | `SEU-USUARIO.github.io` |
+| AAAA | @ | 2606:50c0:8000::153 |
+| AAAA | @ | 2606:50c0:8001::153 |
+| AAAA | @ | 2606:50c0:8002::153 |
+| AAAA | @ | 2606:50c0:8003::153 |
+| CNAME | www | jorgitobarretto.github.io |
+
+   **Não mexa** nos registros do e-mail (Zoho): MX `mx.zoho.com`, `mx2.zoho.com` e `mx3.zoho.com`,
+   o TXT do SPF (`v=spf1 include:zohomail.com ~all`), os TXT de verificação da Zoho e qualquer `_domainkey`.
+   Apagá-los faz o e-mail do escritório parar.
 
 A propagação leva de minutos a 24 h. Enquanto isso, o site antigo continua no ar.
-Depois que o novo estiver funcionando, o site antigo no Netlify pode ser desativado.
+Quando *Settings → Pages* mostrar a verificação de DNS concluída, marque **Enforce HTTPS**
+(o certificado pode levar até 1 h para sair). Depois que o novo estiver funcionando, o site antigo
+no Netlify pode ser desativado.
 
 > Recomendado: verifique o domínio na sua conta (*Settings da conta → Pages → Add a domain*), para que ninguém mais possa usá-lo no GitHub.
 
