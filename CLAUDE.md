@@ -33,4 +33,4 @@ Site do escritório **Paes Barretto Advocacia e Consultoria**, de Antonio Jorge 
 
 ## Escopo
 - Este projeto serve para **editar e melhorar o site**: textos, páginas, visual, ferramentas e novas funções. Redes sociais e Instagram ficam de fora.
-- **O site não mede visitas.** Foi decisão do advogado em 17/12/2026, e a Política de Privacidade promete que não há ferramentas de rastreamento. Não instale código de medição sem pedido expresso. Se ele pedir, a opção já avaliada é um código sem cookies, e a frase correspondente de `privacidade.html` terá de ser reescrita.
+- **Estatísticas de visitas:** o advogado pediu em 17/12/2026 o GoatCounter, sem cookies. O script fica no próprio site (`site/assets/js/goatcounter.js`, cópia de gc.zgo.at/count.js) e é carregado pelo `site.js` a partir de `goatcounter` no CONFIG; vazio desliga. Não acrescente outra ferramenta de medição (Google Analytics, pixels) sem pedido expresso, e mantenha a seção correspondente de `privacidade.html` fiel ao que é coletado.
