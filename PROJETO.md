@@ -77,7 +77,7 @@ O site antigo (uma única página no Netlify) tinha boa identidade visual, mas:
 - Foto profissional do advogado (o espaço já está preparado).
 - Escrever o *Guia Prático de Direitos Trabalhistas* e outros materiais por área para a Biblioteca.
 - Cadastrar o escritório no **Perfil da Empresa no Google** e no **Google Search Console** (enviar o `sitemap.xml`).
-- Estatísticas de visitas sem cookies (ex.: Cloudflare Web Analytics ou Plausible).
+- Estatísticas de visitas sem cookies (ex.: Cloudflare Web Analytics, Plausible ou o código do Metricool). Em 17/12/2026 o escritório decidiu não medir visitas por enquanto.
 - Carregar as fontes a partir do próprio site, em vez do Google Fonts (privacidade e velocidade).
 - Versão em inglês completa, se fizer sentido para o público.
 
