@@ -616,6 +616,22 @@ a.contact-item:hover { border-color: var(--accent); }
 .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(1.5rem, 4vw, 2.25rem); }
 .panel h2 { font-family: var(--ff-display); font-weight: 400; font-size: 1.9rem; line-height: 1.1; }
 .panel h2 em { font-style: italic; color: var(--accent); }
+
+/* ---------- Páginas de área de atuação ---------- */
+.area-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.area-layout .prose > h2:first-child { margin-top: 0; }
+.prose h2 em { font-style: italic; color: var(--accent); }
+.prose .check-list { padding-left: 0; }
+.prose a.btn { text-decoration: none; color: inherit; }
+.area-aside { position: sticky; top: 6.5rem; }
+.area-aside > p { color: var(--text-muted); margin-top: .75rem; }
+.area-aside-actions { display: grid; gap: .75rem; margin-top: 1.5rem; }
+.area-aside-addr { font-size: .92rem; line-height: 1.6; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.area-aside-addr a { color: var(--accent); }
+.area-aside h3 { font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); margin-top: 1.5rem; }
+.area-aside-list { display: grid; gap: .45rem; margin-top: .75rem; font-size: .95rem; }
+.area-aside-list a:hover { color: var(--accent); }
+@media (max-width: 900px) { .area-layout { grid-template-columns: 1fr; } .area-aside { position: static; } }
 .result-empty { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; color: var(--text-muted); padding-block: 1rem; }
 .result-empty .icon { width: 2rem; height: 2rem; color: var(--accent); }
 .result-table { width: 100%; border-collapse: collapse; margin-top: 1.25rem; font-size: .95rem; }
