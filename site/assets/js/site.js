@@ -13,6 +13,10 @@
     // Biblioteca: endereço do Apps Script que lê a pasta do Google Drive
     // (termina em /exec). Vazio = a página mostra "em organização".
     // Como obter: integracoes/google-drive/LEIA-ME.md
+    // Estatísticas de visitas (GoatCounter, sem cookies). É o endereço
+    // https://CODIGO.goatcounter.com/count da conta do escritório.
+    // Vazio = o site não conta visitas.
+    goatcounter: 'https://paesbarretto.goatcounter.com/count',
     bibliotecaApi: 'https://script.google.com/macros/s/AKfycbznili0clUk7ciVaFgTtFOCZVfKxECMD6DdiQBcJq-sQvJnpNyZnBNYV-cn_U6JiB3_/exec'
   };
 
@@ -156,6 +160,20 @@
       }
       status.classList.add('is-visible');
     });
+  }
+
+  /* ---------- Estatísticas de visitas (GoatCounter, sem cookies) ----------
+     O script fica no próprio site (assets/js/goatcounter.js). Ele envia ao
+     GoatCounter só o endereço da página, a origem da visita, o navegador e
+     o tamanho da tela; não grava cookies nem nada no aparelho do visitante.
+     Para não contar as próprias visitas: abra o site com #toggle-goatcounter
+     no fim do endereço, uma vez em cada navegador. */
+  if (CONFIG.goatcounter) {
+    var gc = document.createElement('script');
+    gc.async = true;
+    gc.src = ROOT + 'assets/js/goatcounter.js';
+    gc.setAttribute('data-goatcounter', CONFIG.goatcounter);
+    document.body.appendChild(gc);
   }
 
   /* ---------- Ano no rodapé ---------- */
