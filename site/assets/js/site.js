@@ -107,6 +107,13 @@
     });
   });
 
+  // Vindo de uma página de área (?area=...): já deixa a área escolhida no formulário
+  (function () {
+    var m = /[?&]area=([a-z]+)/.exec(location.search);
+    var sel = $('#f-area');
+    if (m && sel && sel.querySelector('option[value="' + m[1] + '"]')) sel.value = m[1];
+  })();
+
   /* ---------- Mapa (carrega só quando a pessoa pede) ---------- */
   $$('[data-load-map]').forEach(function (btn) {
     btn.addEventListener('click', function () {
