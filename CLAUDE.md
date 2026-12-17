@@ -31,12 +31,6 @@ Site do escritório **Paes Barretto Advocacia e Consultoria**, de Antonio Jorge 
 - O que o visitante digita nas ferramentas fica só no navegador dele (localStorage). Os formulários abrem o WhatsApp ou o e-mail do próprio visitante, sem passar por servidor.
 - Commits usam o e-mail público do escritório.
 
-## Métricas
-- O Instagram @paes.barretto é acompanhado pelo Metricool: marca "paes.barretto" (blogId 7997481), fuso America/Recife.
-  - Num relatório, compare com o período anterior e nomeie o formato (reels, posts do feed, stories).
-  - Diga quais publicações levaram visitas ao site.
-- **O site não mede visitas.** Foi decisão do advogado em 17/12/2026, e a Política de Privacidade promete que não há ferramentas de rastreamento. Não instale código de medição sem pedido expresso. Se ele pedir:
-  - a opção já avaliada é o código do Metricool, que não usa cookies;
-  - a frase correspondente de `privacidade.html` tem de ser reescrita;
-  - o site também precisa ser cadastrado na marca do Metricool;
-  - os dados então aparecem no conector como WTEV01–03 (visualizações, visitas, visitantes), WTPA (páginas), WTSO (origens), WTCO e WTRE (país e região).
+## Escopo
+- Este projeto serve para **editar e melhorar o site**: textos, páginas, visual, ferramentas e novas funções. Redes sociais e Instagram ficam de fora.
+- **O site não mede visitas.** Foi decisão do advogado em 17/12/2026, e a Política de Privacidade promete que não há ferramentas de rastreamento. Não instale código de medição sem pedido expresso. Se ele pedir, a opção já avaliada é um código sem cookies, e a frase correspondente de `privacidade.html` terá de ser reescrita.
