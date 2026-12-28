@@ -9,7 +9,7 @@ Site do escritório **Paes Barretto Advocacia e Consultoria**, de Antonio Jorge 
   - `site/ferramentas/calculadora-rescisao.html` (`assets/js/calculadora.js`);
   - `site/ferramentas/escala-5x2.html`, com as regras em `assets/js/escala-motor.js` (roda no Node, sem navegador) e a tela em `assets/js/escala.js`.
 - Biblioteca: `site/biblioteca/` lê uma pasta do Google Drive por um Apps Script somente leitura (`integracoes/google-drive/`). O endereço `/exec` fica em `bibliotecaApi`, no `site.js`. O ID da pasta não entra no repositório. Para publicar um material, basta colocar o arquivo na pasta do Drive, sem mexer em código.
-- `site/financeiro/` é só um atalho para o controle financeiro interno, que roda no Claude e exige login. Fica fora do menu, do sitemap e do Google. Nunca coloque dados de clientes nessa página nem torne o controle público.
+- `site/financeiro/` é só um atalho para o controle financeiro interno, que roda no Claude e exige login. O único acesso pelo site é o botão discreto "Área restrita", no rodapé de todas as páginas (pedido do advogado em 28/12/2026). Fica fora do menu, do sitemap e do Google. Nunca coloque dados de clientes nessa página nem torne o controle público.
 - `PROJETO.md` tem o histórico e as próximas fases. `README.md` explica a publicação e o DNS.
 
 ## Publicação

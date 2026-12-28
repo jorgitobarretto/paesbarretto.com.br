@@ -544,6 +544,13 @@ a.contact-item:hover { border-color: var(--accent); }
 }
 .footer-bottom .mono { font-family: var(--ff-mono); color: var(--olive-200); }
 .footer-bottom a:hover { color: var(--cream-light); }
+.footer-bottom { align-items: center; }
+.footer-restrita {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: .4rem 1rem;
+  border: 1px solid rgba(239, 234, 217, .28); border-radius: 999px; transition: border-color .2s;
+}
+.footer-restrita:hover { border-color: var(--olive-200); }
+.footer-restrita .icon { width: 15px; height: 15px; }
 .footer-legal { margin-top: 1rem; font-size: .74rem; color: #8C8674; max-width: 90ch; }
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }
