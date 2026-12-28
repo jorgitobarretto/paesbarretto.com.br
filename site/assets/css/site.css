@@ -211,7 +211,12 @@ ul[class], ol[class], nav ul, .footer-col ul { list-style: none; padding: 0; }
 @media (max-width: 420px) {
   .brand-text span { letter-spacing: .1em; white-space: nowrap; }
   .brand { gap: .65rem; }
+  .header-inner { gap: .5rem; }
+  .header-actions { gap: .3rem; }
+  .header-actions .icon-btn { width: 40px; height: 40px; }
 }
+@media (max-width: 385px) { .brand-text span { display: none; } }
+@media (max-width: 340px) { .brand-text { display: none; } }
 @media (max-width: 1200px) {
   .main-nav, .header-cta { display: none; }
   .menu-toggle { display: inline-grid; }
@@ -544,13 +549,6 @@ a.contact-item:hover { border-color: var(--accent); }
 }
 .footer-bottom .mono { font-family: var(--ff-mono); color: var(--olive-200); }
 .footer-bottom a:hover { color: var(--cream-light); }
-.footer-bottom { align-items: center; }
-.footer-restrita {
-  display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: .4rem 1rem;
-  border: 1px solid rgba(239, 234, 217, .28); border-radius: 999px; transition: border-color .2s;
-}
-.footer-restrita:hover { border-color: var(--olive-200); }
-.footer-restrita .icon { width: 15px; height: 15px; }
 .footer-legal { margin-top: 1rem; font-size: .74rem; color: #8C8674; max-width: 90ch; }
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }
